@@ -16,10 +16,11 @@
 LXEM = LXEM or {}
 LXEM.TARGET_MOD = "ExtractionMode"
 LXEM.TARGET_VERSION = "0.9.86"
-LXEM.VERSION = "1.0.0"
+LXEM.VERSION = "1.1.0"
 LXEM.report = LXEM.report or {}
 -- Valores por defecto; LXEM_Options.lua los pisa con lo que elija el jugador.
-LXEM.options = LXEM.options or { compactHud = true, couchRejoin = true }
+LXEM.options = LXEM.options or { compactHud = true, couchRejoin = true, contextMenu = true,
+    raidBandits = true, banditsHeli = true, mapHideout = true, heliWins = true, biteCheck = true, raidMode = 1 }
 
 local function log(text)
     print("[LXEM] " .. tostring(text))
@@ -465,6 +466,46 @@ function LXEM.comboOpen(combos)
     return false
 end
 
+-- Ventanas abiertas, revisadas 4 veces por segundo:
+--   * Una ventana visible sin el mando de su dueno no se podia ni cerrar. Pasa si se abrio antes de
+--     activar el mando, o si el juego suelta el foco al terminar de cargar. Se lo vuelve a dar, salvo
+--     que el jugador 1 este usando el raton.
+--   * Si la pantalla se parte (o se vuelve a unir), se recentran en su mitad; las que ya no entran se
+--     cierran, y al abrirlas de nuevo salen del tamano correcto.
+local lastViewport = {}
+function LXEM.tendWindows(windows, dismiss)
+    if not LXEM.every("tendWindows", 250) then return end
+    local changed, newest = {}, {}
+    for _, entry in ipairs(LXEM.locals()) do
+        local left, top, width, height = LXEM.viewport(entry.num)
+        local key = left .. ":" .. top .. ":" .. width .. ":" .. height
+        changed[entry.num] = lastViewport[entry.num] ~= nil and lastViewport[entry.num] ~= key
+        lastViewport[entry.num] = key
+    end
+    for panel, entry in pairs(LXEM.snapshot(windows)) do
+        local n = entry.playerNum
+        local keep = true
+        if changed[n] then
+            local _, _, width, height = LXEM.viewport(n)
+            if panel:getWidth() > width or panel:getHeight() > height then
+                keep = false
+                dismiss(panel, entry)
+            else
+                LXEM.recentre(panel, n)
+            end
+        end
+        if keep and panel:isVisible() and (newest[n] == nil or (entry.lxemAt or 0) >= newest[n].at) then
+            newest[n] = { panel = panel, at = entry.lxemAt or 0 }
+        end
+    end
+    for n, top in pairs(newest) do
+        if LXEM.hasPad(n) and getJoypadFocus(n) == nil and top.panel.onGainJoypadFocus
+            and not (n == 0 and wasMouseActiveMoreRecentlyThanJoypad and wasMouseActiveMoreRecentlyThanJoypad()) then
+            LXEM.focus(n, top.panel)
+        end
+    end
+end
+
 -- Dialogo si/no con mando que al cerrarse devuelve el foco a `owner`.
 function LXEM.openModal(modal, n, owner)
     modal.prevFocus = owner
@@ -494,10 +535,30 @@ end
 LXEM.hudNum = LXEM.hudNum or 0         -- jugador del HUD que se esta procesando
 LXEM.hudMinimized = LXEM.hudMinimized or {}
 
--- En pantalla dividida con mando los botones del HUD no se pueden apretar: se ocultan
--- y el HUD queda chico. Todo se maneja desde el menu de la cruceta.
+-- Con mando los botones del HUD no se pueden apretar (ni el de achicarlo): se ocultan y el HUD
+-- queda chico, tambien jugando solo. Todo se maneja desde el menu contextual o el de la cruceta.
 function LXEM.hudCompact(n)
-    return LXEM.options.compactHud ~= false and LXEM.split() and LXEM.hasPad(n)
+    return LXEM.options.compactHud ~= false and LXEM.hasPad(n)
+end
+
+-- Menu contextual propio: en pantalla dividida o con mando. Solo con raton queda el original.
+function LXEM.menuWanted(n)
+    return LXEM.options.contextMenu ~= false and (LXEM.split() or LXEM.hasPad(n))
+end
+
+-- El HUD achicado queda asi la proxima vez que se cargue la partida.
+function LXEM.saveHud(n, minimized)
+    n = LXEM.num(n)
+    LXEM.hudMinimized[n] = minimized == true
+    local player = LXEM.player(n)
+    if player then player:getModData().LXEM_hudMinimized = minimized == true or nil end
+end
+
+local function loadHud(n)
+    local player = LXEM.player(n)
+    if player and LXEM.hudMinimized[n] == nil then
+        LXEM.hudMinimized[n] = player:getModData().LXEM_hudMinimized == true
+    end
 end
 
 function LXEM.hudWidth(n, expanded)
@@ -505,10 +566,17 @@ function LXEM.hudWidth(n, expanded)
 end
 
 function LXEM.hudHint(n, data, line)
-    if line ~= "" or not LXEM.hudCompact(n) then return line end
     local config = ExtractionMode.Config
+    local health = tonumber(data.lxemHeli)
+    if health and health < 100 and data.isParticipant == true
+        and (data.state == config.STATE_EXTRACTING or data.state == config.STATE_BOARDING) then
+        return LXEM.text("UI_LXEM_hud_heli", "HELICOPTER UNDER FIRE: %1", health .. "%")
+    end
+    local own = LXEM.escape.hint(n, data) or line == "" and LXEM.road.hint(n)
+    if own then return own end
+    if line ~= "" or not LXEM.hudCompact(n) then return line end
     if data.state ~= config.STATE_HIDEOUT and data.state ~= config.STATE_COUNTDOWN then return line end
-    return LXEM.text("UI_LXEM_hud_hint", "D-PAD RIGHT: EXTRACTION MODE MENU")
+    return LXEM.text("UI_LXEM_hud_hint", "X OR D-PAD RIGHT: EXTRACTION MODE MENU")
 end
 
 function LXEM.hudPosition(n, miniMap, width, height, gap, inset, fallback, margin)
@@ -555,9 +623,15 @@ end
 function LXEM.ensureHuds(create)
     ExtractionMode.HUDInstances = ExtractionMode.HUDInstances or {}
     local huds = ExtractionMode.HUDInstances
-    if huds[0] == nil then huds[0] = create(0) end
+    if huds[0] == nil then
+        loadHud(0)
+        huds[0] = create(0)
+    end
     for _, entry in ipairs(LXEM.locals()) do
-        if huds[entry.num] == nil then huds[entry.num] = create(entry.num) end
+        if huds[entry.num] == nil then
+            loadHud(entry.num)
+            huds[entry.num] = create(entry.num)
+        end
     end
     ExtractionMode.HUDInstance = huds[0]
     ExtractionMode.UIVisibility.updateHUD()
@@ -634,6 +708,26 @@ function LXEM.rejoinOpen(data, username, player, runtime, threats)
     return threats.playerInsideHideoutCell(player) == true
 end
 
+-- Lado autoridad: otra bengala para quien se quedo sin una cargada. No regala nada nuevo (cada zona
+-- ya tiene una en el centro), solo ahorra el viaje.
+function LXEM.requestFlare(data, player, username, flares, runtime)
+    if data.state ~= ExtractionMode.Config.STATE_RAID or data.participants[username] ~= true
+        or player:isDead() or LXEM.noPickup(data) then return false end
+    flares.giveFlare(player)
+    runtime.deliverLocalized(player, "Announcement", "UI_LXEM_msg_flare", "You have a loaded flare gun.")
+    return true
+end
+
+-- Por que no va a venir un helicoptero, o nil: clave y texto del aviso.
+function LXEM.noPickup(data)
+    if data.lxemGrounded == true then
+        return "UI_LXEM_msg_no_heli", "No other helicopter is coming today. Go back to the hideout."
+    elseif LXEM.road.supplying(data) then
+        return "UI_LXEM_msg_supply_heli", "No helicopter comes to a supply run. Walk or drive back to the hideout."
+    end
+    return nil
+end
+
 -- Lado interfaz: lo que la autoridad publico en el estado de ese jugador.
 function LXEM.canRejoin(data)
     return data.lxemCanRejoin == true and data.lateJoinPendingSelf ~= true
@@ -643,9 +737,29 @@ end
 -- Textos
 -- =====================================================================
 
-function LXEM.text(key, fallback)
-    local translated = getTextOrNull and getTextOrNull(key) or nil
-    return translated or fallback
+-- El juego reemplaza %1, %2... con los argumentos y registra un error si faltan: siempre se pasan.
+function LXEM.text(key, fallback, ...)
+    local values = { ... }
+    for index = 1, #values do values[index] = tostring(values[index]) end
+    local translated = getTextOrNull and getTextOrNull(key, unpack(values)) or nil
+    if translated then return translated end
+    for index, value in ipairs(values) do
+        fallback = string.gsub(fallback, "%%" .. index, function() return value end)
+    end
+    return fallback
 end
+
+-- Rumbo en el mapa: x crece al este, y crece al sur. Devuelve la clave del texto y su reemplazo.
+local COMPASS = { { "e", "east" }, { "se", "southeast" }, { "s", "south" }, { "sw", "southwest" },
+    { "w", "west" }, { "nw", "northwest" }, { "n", "north" }, { "ne", "northeast" } }
+function LXEM.heading(dx, dy)
+    local sector = math.floor(math.atan2(dy, dx) / (math.pi / 4) + 0.5)
+    local entry = COMPASS[(sector + 8) % 8 + 1]
+    return "UI_LXEM_dir_" .. entry[1], entry[2]
+end
+
+require "LXEM_War"
+require "LXEM_Road"
+require "LXEM_Escape"
 
 return LXEM

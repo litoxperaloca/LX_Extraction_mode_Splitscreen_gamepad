@@ -13,10 +13,29 @@ opts:addSeparator()
 
 local tCompact = opts:addTickBox("COMPACT_HUD", getText("UI_LXEM_compact"), true, getText("UI_LXEM_compact_tip"))
 local tRejoin = opts:addTickBox("COUCH_REJOIN", getText("UI_LXEM_rejoin"), true, getText("UI_LXEM_rejoin_tip"))
+local tMenu = opts:addTickBox("CONTEXT_MENU", getText("UI_LXEM_menu_opt"), true, getText("UI_LXEM_menu_opt_tip"))
+opts:addSeparator()
+local tBandits = opts:addTickBox("RAID_BANDITS", getText("UI_LXEM_bandits"), true, getText("UI_LXEM_bandits_tip"))
+local tHeli = opts:addTickBox("BANDITS_HELI", getText("UI_LXEM_heli"), true, getText("UI_LXEM_heli_tip"))
+opts:addSeparator()
+local cMode = opts:addComboBox("RAID_MODE", getText("UI_LXEM_mode"), getText("UI_LXEM_mode_tip"))
+cMode:addItem("UI_LXEM_mode_save", true)
+cMode:addItem("UI_LXEM_mode_normal")
+cMode:addItem("UI_LXEM_mode_roam")
+local tRoad = opts:addTickBox("MAP_HIDEOUT", getText("UI_LXEM_road"), true, getText("UI_LXEM_road_tip"))
+local tWin = opts:addTickBox("HELI_WINS", getText("UI_LXEM_win"), true, getText("UI_LXEM_win_tip"))
+local tBite = opts:addTickBox("BITE_CHECK", getText("UI_LXEM_bite"), true, getText("UI_LXEM_bite_tip"))
 
 opts.apply = function(self)
     LXEM.options.compactHud = (tCompact:getValue() == true)
     LXEM.options.couchRejoin = (tRejoin:getValue() == true)
+    LXEM.options.contextMenu = (tMenu:getValue() == true)
+    LXEM.options.raidBandits = (tBandits:getValue() == true)
+    LXEM.options.banditsHeli = (tHeli:getValue() == true)
+    LXEM.options.raidMode = tonumber(cMode:getValue()) or 1
+    LXEM.options.mapHideout = (tRoad:getValue() == true)
+    LXEM.options.heliWins = (tWin:getValue() == true)
+    LXEM.options.biteCheck = (tBite:getValue() == true)
 end
 
 -- apply() lo llama el menu al aceptar; al arrancar hay que llamarlo nosotros.

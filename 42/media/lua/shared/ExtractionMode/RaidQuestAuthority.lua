@@ -36,4 +36,17 @@ function QuestAuthority.grantQuestItemRewards(data, owner, definition, preferred
     for _, recipient in ipairs(recipients) do
 ]=],
     },
+    {
+        id = "visita_solo_si_llego",
+        count = 1,
+        find = [=[
+    data.questVisitSuccessfulRaidIds[owner.key] = raidId
+    return true
+]=],
+        repl = [=[
+    if not LXEM.road.visited(data, player) then return false end
+    data.questVisitSuccessfulRaidIds[owner.key] = raidId
+    return true
+]=],
+    },
 })

@@ -290,7 +290,7 @@ ExtractionMode.toggleQuestPanel(self.playerNum)]=],
     ExtractionMode.HUDMinimized = self.minimized
 ]=],
         repl = [=[
-    LXEM.hudMinimized[self.playerNum or 0] = self.minimized
+    LXEM.saveHud(self.playerNum or 0, self.minimized)
 ]=],
     },
     {
@@ -463,6 +463,18 @@ function HUD:new(playerNum)
         hud:setAlwaysOnTop(true)
         return hud
     end)
+]=],
+    },
+    {
+        id = "titulo_del_viaje",
+        count = 1,
+        find = [=[
+local function activeRaidText(data)
+]=],
+        repl = [=[
+local function activeRaidText(data)
+    local lxemTitle = LXEM.road.title(data)
+    if lxemTitle then return lxemTitle end
 ]=],
     },
 })

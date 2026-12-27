@@ -83,4 +83,15 @@ end
 Events.OnTick.Add(lxemAttachOverlays)
 ]=],
     },
+    {
+        id = "marca_del_refugio",
+        count = 1,
+        find = [=[
+    for _, site in ipairs(data.extractionSites or {}) do
+        local x = self.map.mapAPI]=],
+        repl = [=[
+    LXEM.road.drawMap(self, data)
+    for _, site in ipairs(data.extractionSites or {}) do
+        local x = self.map.mapAPI]=],
+    },
 })

@@ -42,4 +42,29 @@ return LXEM.Load("media/lua/client/ExtractionMode/UIVisibility.lua", {
     LXEM.updateHuds(Visibility.canOpen)
 ]=],
     },
+    {
+        id = "ventanas_con_foco_y_tamano",
+        group = "ventanas",
+        count = 1,
+        find = [=[
+    Visibility.updateHUD()
+end
+]=],
+        repl = [=[
+    LXEM.tendWindows(windows, dismiss)
+    Visibility.updateHUD()
+end
+]=],
+    },
+    {
+        id = "ventana_mas_nueva",
+        group = "ventanas",
+        count = 1,
+        find = [=[
+    local entry = { playerNum = playerNum, player = playerAt(playerNum), close = close }
+]=],
+        repl = [=[
+    local entry = { playerNum = playerNum, player = playerAt(playerNum), close = close, lxemAt = LXEM.now() }
+]=],
+    },
 })

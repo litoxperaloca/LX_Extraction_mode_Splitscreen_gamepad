@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.1.0
+
+- Context menu: an Extraction Mode section with everything the windows do, for the player who opened it. During a raid it also shows the distance and direction to each helicopter zone and to the raid edge.
+- Bandits (needs the Bandits mod): at least one hostile group per raid, and a fight for the helicopter. Some bandits try to board it, others shoot at it; if it falls, no other one comes that day. Singleplayer and split-screen only, and both can be turned off.
+- A hideout on the map: the construction depot in Fallas Lake (Lakehead Dr). You leave through its door, on foot or by car, and come back by getting into the building. Leaving the raid area no longer takes you home; dying still does. The map, the minimap, the HUD and an arrow per player show the way.
+- Go out for supplies without a raid, or explore with no destination in Free Roam.
+- Free Roam support, and an option to switch an existing save between both modes. In Free Roam there is no helicopter in Fallas Lake, right next to the hideout.
+- Escaping by helicopter wins the game: it leaves when everyone is aboard or when time runs out. The save is kept and you can go on playing.
+- The pilot refuses anyone bitten who does not carry at least 2 antibiotics.
+- Fixed: playing alone with a gamepad, the HUD still showed mouse buttons and could only be closed with the mouse. It is now compact, and hiding it is remembered.
+- Fixed: a window left without controller focus (opened while the game was still loading) could not be closed with the gamepad. It gets the focus back.
+- When the screen splits or joins, open windows move to their player's half; the ones that no longer fit close.
+- You can ask for another flare from the menu if yours is spent or lost.
+
 ## v1.0.0
 
 First version, against Extraction Mode 0.9.86.

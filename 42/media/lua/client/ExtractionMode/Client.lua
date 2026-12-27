@@ -99,4 +99,32 @@ extractionMusicVolumeFactor(percent) * extractionMusicDistanceFactor(extractionM
 extractionMusicVolumeFactor(percent)
                 * LXEM.musicFactor(extractionMusicOverride, extractionMusicDistanceFactor)]=],
     },
+    {
+        id = "menu_contextual_completo",
+        count = 1,
+        find = [=[
+    local data = Client.stateFor(player)
+    if data.state == Config.STATE_HIDEOUT then
+        context:addOption(]=],
+        repl = [=[
+    local data = Client.stateFor(player)
+    -- El menu propio trae todo; en la incursion ademas quedan a mano las opciones urgentes
+    -- del original (bengala, subir al helicoptero).
+    if LXEM.menu and LXEM.menuWanted(playerNum) and LXEM.menu.attach(playerNum, context)
+        and not (LXEM.inRaid(data) and data.isParticipant == true) then return end
+    if data.state == Config.STATE_HIDEOUT then
+        context:addOption(]=],
+    },
+    {
+        id = "servicios_para_el_menu",
+        count = 1,
+        find = [=[
+    if command == "BarterServices" then
+]=],
+        repl = [=[
+    if command == "BarterServices" then
+        LXEM.serviceOptions = LXEM.serviceOptions or {}
+        LXEM.serviceOptions[LXEM.num(targetPlayer)] = args.options or {}
+]=],
+    },
 })

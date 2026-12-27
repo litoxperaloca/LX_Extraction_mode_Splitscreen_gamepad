@@ -2,7 +2,7 @@
 
 ![LX Extraction Mode Split-Screen + Gamepad [B42]](42/poster.png)
 
-`Project Zomboid B42.21+` · `v1.0.0` · `CC0`
+`Project Zomboid B42.21+` · `v1.1.0` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -17,6 +17,10 @@ Splitscreen / split screen / local couch co-op and gamepad support for the Extra
 - **One HUD per player** — The original only draws player 1's. Each player now has their own, inside their half, with their own state, messages and minimap markers.
 - **Windows that no longer fight** — Destination, Upgrades, Contacts and Garage were a single window shared by both players: opening one closed or took over the other's. Each player now has their own, inside their half.
 - **Everything works with a gamepad** — Garage, Deploy, Hideout, administration, debug tools and the confirmation dialogs had no controller support. The D-pad moves, A presses, B closes. The D-pad right menu gains the actions only the mouse HUD had.
+- **Everything from the context menu** — X (or right click) gains an Extraction Mode section for that player: destination, ready, upgrades, generator, quests, barters, garage and, during a raid, the way back to the hideout with distances. No windows needed.
+- **Bandits in every raid, and they want your helicopter** — With the Bandits mod, every raid gets at least one hostile group. When you call the helicopter, bandits come too: some try to leave on it, others shoot at it and can bring it down. Singleplayer and split-screen only.
+- **A hideout on the map** — The hideout is now a real building, the construction depot in Fallas Lake. You walk or drive out of its door, travel by hand and come back by getting into the building. Go out for supplies whenever you want. Works in Free Roam and in normal raids, and you can switch between them without starting another save.
+- **The helicopter is the way out** — Whoever is aboard when it leaves wins, and the screen names who did not make it. If it is shot down, you go back to the hideout by hand. Nobody bitten gets on without 2 antibiotics.
 - **Staying behind and coming back** — Opt Out never worked in split-screen, and a player who extracted early or was rescued stayed locked in the hideout until the raid ended. Now they can stay, and they can rejoin.
 - **Fixes** — Quest item rewards go to whoever turned the quest in, player 2 no longer drops out of the raid when a save is loaded, fuel is refunded if the vehicle cannot be staged, typing a vehicle name is no longer erased, and the extraction music and helicopter keep playing for whoever is still in the raid.
 - **Lighter** — Panels, map overlays and rope markers no longer rebuild everything every frame, and quest kills no longer send two full states each.
@@ -24,11 +28,11 @@ Splitscreen / split screen / local couch co-op and gamepad support for the Extra
 
 ### Controls
 
-D-pad right opens the Extraction Mode menu. D-pad moves, **A** presses or enters a list, **B** goes back or closes.
+X opens the context menu with an Extraction Mode section; D-pad right opens the same actions as a window. D-pad moves, **A** presses or enters a list, **B** goes back or closes.
 
 ### Options
 
-Main menu → Options → MODS. **Compact HUD with a gamepad** hides the HUD buttons a controller cannot press. **Rejoin a raid in progress** can be turned off to keep the original rule.
+Main menu → Options → MODS. **Compact HUD with a gamepad** hides the HUD buttons a controller cannot press. **Rejoin a raid in progress**, the **context menu**, **bandits in every raid**, the **fight for the helicopter**, the **hideout on the map**, **winning by helicopter** and the **bite check** can each be turned off. **Raid mode** switches the save between normal raids and Free Roam.
 
 ### Installing
 
@@ -49,6 +53,10 @@ Pantalla dividida (splitscreen, split screen, coop local de sillón) y mando par
 - **Un HUD por jugador** — El original solo dibuja el del jugador 1. Ahora cada uno tiene el suyo, en su mitad, con su estado, sus mensajes y sus marcas en el minimapa.
 - **Ventanas que ya no se pelean** — Destino, Mejoras, Contactos y Garage eran una sola ventana para los dos: abrir una cerraba o se quedaba con la del otro. Ahora cada jugador tiene la suya, en su mitad.
 - **Todo se maneja con mando** — Garage, Deploy, Refugio, administración, depuración y los diálogos de confirmación no tenían soporte de mando. La cruceta mueve, A activa, B cierra. El menú de cruceta derecha suma las acciones que solo tenía el HUD con ratón.
+- **Todo desde el menú contextual** — X (o clic derecho) suma una sección Extraction Mode para ese jugador: destino, listo, mejoras, generador, misiones, trueques, garage y, en la incursión, cómo volver al refugio con las distancias. Sin abrir ventanas.
+- **Bandidos en cada incursión, y quieren tu helicóptero** — Con el mod Bandits, cada incursión tiene al menos un grupo hostil. Cuando pedís el helicóptero también vienen ellos: unos intentan irse en él y otros le disparan y pueden derribarlo. Solo en un jugador y pantalla dividida.
+- **Un refugio en el mapa** — El refugio ahora es un edificio de verdad, el depósito de la constructora de Fallas Lake. Se sale por su puerta a pie o en auto, se viaja a mano y se vuelve entrando al edificio. Se puede salir a abastecer cuando quieras. Anda en Free Roam y en incursiones normales, y se cambia de uno a otro sin empezar otra partida.
+- **El helicóptero es la salida** — Quien está arriba cuando despega gana, y el cartel nombra a quien no lo logró. Si lo derriban, hay que volver al refugio a mano. Nadie mordido sube sin 2 antibióticos.
 - **Quedarse y volver** — El Opt Out nunca funcionó en pantalla dividida, y quien extraía antes o era rescatado quedaba encerrado en el refugio hasta que terminara la raid. Ahora puede quedarse y puede volver a entrar.
 - **Arreglos** — Los premios de misión van a quien la entrega, el jugador 2 ya no queda fuera de la raid al cargar la partida, se devuelve la nafta si el vehículo no se puede preparar ya no se borra el nombre que estás escribiendo, y la música y el helicóptero siguen sonando para quien todavía está en la raid.
 - **Más liviano** — Los paneles, las marcas del mapa y las de la soga ya no se rehacen en cada cuadro, y cada muerte de misión ya no envía dos estados completos.
@@ -56,11 +64,11 @@ Pantalla dividida (splitscreen, split screen, coop local de sillón) y mando par
 
 ### Controles
 
-Cruceta derecha abre el menú de Extraction Mode. La cruceta mueve, **A** activa o entra a una lista, **B** vuelve o cierra.
+X abre el menú contextual con una sección Extraction Mode; cruceta derecha abre las mismas acciones en una ventana. La cruceta mueve, **A** activa o entra a una lista, **B** vuelve o cierra.
 
 ### Opciones
 
-Menú principal → Opciones → MODS. **HUD compacto con mando** oculta los botones que un mando no puede apretar. **Volver a una raid en curso** se puede apagar para dejar la regla original.
+Menú principal → Opciones → MODS. **HUD compacto con mando** oculta los botones que un mando no puede apretar. **Volver a una raid en curso**, el **menú contextual**, los **bandidos en cada incursión**, la **pelea por el helicóptero**, el **refugio en el mapa**, **ganar con el helicóptero** y el **control de mordidas** se pueden apagar por separado. **Modo de incursión** cambia la partida entre incursiones normales y Free Roam.
 
 ### Instalación
 
@@ -81,6 +89,10 @@ Los editores del mundo (lugares de raid, misiones, trueques y contactos) necesit
 - **HUD для каждого игрока** — Оригинал рисует его только первому игроку. Теперь у каждого свой HUD на своей половине, со своим состоянием, сообщениями и метками.
 - **Окна больше не конфликтуют** — Окна назначения, улучшений, контактов и гаража были общими на двоих. Теперь у каждого игрока своё окно на своей половине.
 - **Всё работает с геймпада** — Гараж, Deploy, убежище, администрирование, отладка и диалоги не поддерживали геймпад. Крестовина перемещает, A нажимает, B закрывает.
+- **Всё из контекстного меню** — X (или правый клик) открывает раздел Extraction Mode: место рейда, готовность, улучшения, генератор, задания, обмен, гараж и путь домой. Без окон.
+- **Бандиты в каждом рейде** — С модом Bandits в каждом рейде есть враждебная группа, а у вертолёта появляются бандиты: одни хотят улететь, другие стреляют по нему и могут сбить.
+- **Убежище на карте** — Склад стройфирмы в Фоллас-Лейк: выходите из его двери, добираетесь сами и возвращаетесь, войдя в здание. Работает в Free Roam и в обычных рейдах.
+- **Вертолёт - это победа** — Побеждает тот, кто улетел. Если вертолёт сбит, возвращайтесь в убежище сами. Укушенных без 2 антибиотиков не берут.
 - **Остаться и вернуться** — Отказ от рейда не работал на разделённом экране, а эвакуированный игрок был заперт в убежище до конца рейда. Теперь можно остаться и можно вернуться.
 - **Исправления** — Награды получает тот, кто сдал задание; второй игрок не выпадает из рейда при загрузке; топливо возвращается, если машину не удалось подготовить.
 - **Легче** — Панели и метки больше не перестраиваются каждый кадр.
@@ -88,11 +100,11 @@ Los editores del mundo (lugares de raid, misiones, trueques y contactos) necesit
 
 ### Управление
 
-Крестовина вправо открывает меню Extraction Mode. Крестовина перемещает, **A** нажимает, **B** закрывает.
+X открывает контекстное меню с разделом Extraction Mode, крестовина вправо - те же действия в окне. Крестовина перемещает, **A** нажимает, **B** закрывает.
 
 ### Настройки
 
-Главное меню → Настройки → MODS: компактный HUD и возвращение в рейд.
+Главное меню → Настройки → MODS: компактный HUD, возвращение в рейд, контекстное меню, бандиты в каждом рейде, борьба за вертолёт, убежище на карте, победа на вертолёте, проверка укусов и режим рейдов.
 
 ### Установка
 
