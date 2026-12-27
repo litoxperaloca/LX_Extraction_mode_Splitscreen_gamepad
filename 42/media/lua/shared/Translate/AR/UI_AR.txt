@@ -1,0 +1,14 @@
+UI_AR = {
+    UI_LXEM_name = "LX Extraction Mode pantalla dividida",
+    UI_LXEM_desc = "Pantalla dividida y mando para Extraction Mode: cada jugador tiene su propio HUD, sus ventanas y sus marcas, y todo se puede hacer con el mando.",
+    UI_LXEM_compact = "HUD compacto con mando",
+    UI_LXEM_compact_tip = "En pantalla dividida, quien juega con mando no puede apretar los botones del HUD: se ocultan y el HUD ocupa menos. Todo está en el menú de cruceta derecha. Apagado = HUD completo para todos.",
+    UI_LXEM_rejoin = "Volver a una raid en curso",
+    UI_LXEM_rejoin_tip = "En pantalla dividida, quien extrajo antes, fue rescatado o entró tarde puede volver a la raid en la que sigue el otro jugador. El original lo deja encerrado en el refugio hasta que termine. Apagado = comportamiento original.",
+    UI_LXEM_hud_hint = "CRUCETA DERECHA: MENÚ EXTRACTION MODE",
+    UI_LXEM_hud_expand = "Mostrar información de la raid",
+    UI_LXEM_hud_collapse = "Ocultar información de la raid",
+    UI_LXEM_admin = "Administración...",
+    UI_LXEM_debug = "Herramientas de depuración...",
+    UI_LXEM_mouse_only = "Los editores del mundo necesitan ratón y teclado.",
+}
