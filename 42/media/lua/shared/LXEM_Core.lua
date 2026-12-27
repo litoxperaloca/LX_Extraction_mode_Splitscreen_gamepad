@@ -16,7 +16,7 @@
 LXEM = LXEM or {}
 LXEM.TARGET_MOD = "ExtractionMode"
 LXEM.TARGET_VERSION = "0.9.86"
-LXEM.VERSION = "1.1.0"
+LXEM.VERSION = "1.1.1"
 LXEM.report = LXEM.report or {}
 -- Valores por defecto; LXEM_Options.lua los pisa con lo que elija el jugador.
 LXEM.options = LXEM.options or { compactHud = true, couchRejoin = true, contextMenu = true,

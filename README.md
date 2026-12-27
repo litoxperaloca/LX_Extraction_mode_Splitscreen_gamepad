@@ -2,7 +2,7 @@
 
 ![LX Extraction Mode Split-Screen + Gamepad [B42]](42/poster.png)
 
-`Project Zomboid B42.21+` · `v1.1.0` · `CC0`
+`Project Zomboid B42.21+` · `v1.1.1` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 

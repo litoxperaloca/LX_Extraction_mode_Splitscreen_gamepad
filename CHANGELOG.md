@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1
+
+- Fixed: on the victory screen, a single A press threw both players out to the main menu. It now starts on "Keep playing this save", leaving asks first (starting on No), and B goes back.
+
 ## v1.1.0
 
 - Context menu: an Extraction Mode section with everything the windows do, for the player who opened it. During a raid it also shows the distance and direction to each helicopter zone and to the raid edge.

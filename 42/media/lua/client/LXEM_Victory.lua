@@ -1,7 +1,8 @@
 --[[
     LX_Extraction_mode_Splitscreen_gamepad - cartel de victoria.
     Ocupa toda la pantalla: la partida termina para los dos. Lo maneja cualquiera de los mandos
-    (cruceta para elegir, A para aceptar) o el raton.
+    (cruceta para elegir, A para aceptar, B para volver) o el raton.
+    Arranca en "Seguir", y salir al menu pide confirmacion: un apreton de mas no corta la partida.
 ]]
 
 require "LXEM_Core"
@@ -28,11 +29,20 @@ function Victory:createChildren()
         button:initialise()
         button:instantiate()
         button.borderColor = { r = 0.5, g = 0.8, b = 0.5, a = 1 }
-        button:setWidth(math.max(260, getTextManager():MeasureStringX(UIFont.Small, button.title) + 40))
         button:setVisible(false)
         self:addChild(button)
     end
-    self.picked = 1
+    self:ask(false)
+end
+
+-- true: los mismos dos botones pasan a preguntar si salir. Siempre queda elegido el que no corta la partida.
+function Victory:ask(leaving)
+    self.asking, self.picked = leaving, 2
+    self.exit:setTitle(leaving and T("UI_LXEM_escape_ask_yes", "Yes, leave") or T("UI_LXEM_escape_exit", "Main menu"))
+    self.stay:setTitle(leaving and T("UI_LXEM_escape_ask_no", "No, go back") or T("UI_LXEM_escape_stay", "Keep playing this save"))
+    for _, button in ipairs({ self.exit, self.stay }) do
+        button:setWidth(math.max(260, getTextManager():MeasureStringX(UIFont.Small, button.title) + 40))
+    end
 end
 
 function Victory:ready()
@@ -94,6 +104,11 @@ function Victory:render()
         local button = self.picked == 1 and self.exit or self.stay
         self:drawRectBorder(button.x - 4, button.y - 4, button.width + 8, button.height + 8, 1, 0.45, 1, 0.5)
     end
+    if self.asking then
+        self:drawTextCentre(T("UI_LXEM_escape_ask", "Leave to the main menu?"),
+            centre, self.exit.y - manager:getFontHeight(UIFont.Large) - 16, 1, 1, 1, 1, UIFont.Large)
+        return
+    end
     self:drawTextCentre(T("UI_LXEM_escape_note", "If you keep playing, whoever escaped is back in the hideout."),
         centre, self.exit.y + self.exit.height + 16, 0.6, 0.6, 0.6, 1, UIFont.Small)
 end
@@ -105,8 +120,12 @@ end
 
 function Victory:onJoypadDown(button)
     self.byMouse = false
-    if button ~= Joypad.AButton or not self:ready() then return end
-    if self.picked == 1 then self:onExit() else self:onStay() end
+    if not self:ready() then return end
+    if button == Joypad.BButton or button == Joypad.AButton and self.picked == 2 then
+        self:onStay()
+    elseif button == Joypad.AButton then
+        self:onExit()
+    end
 end
 
 function Victory:pick(which)
@@ -132,9 +151,12 @@ function Victory:close()
     end
 end
 
-function Victory:onStay() self:close() end
+function Victory:onStay()
+    if self.asking then self:ask(false) else self:close() end
+end
 
 function Victory:onExit()
+    if not self.asking then return self:ask(true) end
     self:close()
     getCore():exitToMenu()
 end
