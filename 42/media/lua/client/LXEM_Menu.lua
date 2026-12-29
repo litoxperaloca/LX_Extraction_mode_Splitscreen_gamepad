@@ -453,6 +453,40 @@ local function addRaid(menu, n, data)
 end
 
 -- =====================================================================
+-- Refugio real, companeros y civiles
+-- =====================================================================
+
+-- Pasa por la autoridad como el resto, y siempre pregunta: mudarse deja las cosas en el otro refugio.
+local function fillMove(menu, n)
+    local real = LXEM.base.on()
+    info(menu, real and T("UI_LXEM_menu_move_back_info", "Upgrades, fuel and quests go back with you. What is stored here stays here.")
+        or T("UI_LXEM_menu_move_info", "The hideout becomes the depot in Fallas Lake: it can be attacked. Upgrades, fuel and quests move with you."))
+    if not real then
+        info(menu, T("UI_LXEM_menu_move_info2", "What you stored and the garage vehicles stay in the current one. You can go back."))
+    end
+    action(menu, real and T("UI_LXEM_menu_move_back_yes", "Yes, go back to the old hideout") or T("UI_LXEM_menu_move_yes", "Yes, move there"),
+        function() send(n, "LXEMMove", { real = not real }) end)
+end
+
+-- Civil que pide algo y puestos de guardia: solo aparecen cuando hay con quien.
+local function addPeople(menu, n)
+    local civil, player = LXEM.civil, LXEM.player(n)
+    if not civil.ready() then return end
+    local ask, zombie = civil.current()
+    if ask and (zombie:getX() - player:getX()) ^ 2 + (zombie:getY() - player:getY()) ^ 2 <= civil.REACH ^ 2 then
+        local have, name = civil.carried(player, ask), civil.itemName(ask.item)
+        action(menu, T("UI_LXEM_menu_civil_give", "Give the civilian %1 x %2", ask.amount, name), function() send(n, "LXEMGiveCivilian") end,
+            have >= ask.amount, T("UI_LXEM_menu_civil_tip", "They join you and follow you: you are the leader. You carry %1.", have))
+    end
+    if civil.isGuarded(player) then
+        action(menu, T("UI_LXEM_menu_guard_off", "Remove the guard post here"), function() civil.guardHere(player) end)
+    elseif civil.hasCompanion(player) then
+        action(menu, T("UI_LXEM_menu_guard_on", "Set a guard post here"), function() civil.guardHere(player) end, true,
+            T("UI_LXEM_menu_guard_tip", "The closest free companion comes to stand guard on this tile."))
+    end
+end
+
+-- =====================================================================
 -- Reglas de esta partida
 -- =====================================================================
 
@@ -505,6 +539,7 @@ function M.fill(menu, n)
     if LXEM.canRejoin(data) then
         action(menu, L("IGUI_ExtractionMode_JoinRaid", "Join Raid"), function() send(n, "JoinFactionRaid") end)
     end
+    addPeople(menu, n)
     if participant then
         addRaid(menu, n, data)
     elseif data.pvpveMode then
@@ -518,7 +553,8 @@ function M.fill(menu, n)
         lazy(menu, L("ContextMenu_ExtractionMode_ChooseDestination", "Choose Raid Destination..."),
             function(sub) fillTowns(sub, n, data) end)
         addReady(menu, n, data)
-        if LXEM.road.supplyOpen() then
+        -- En el refugio real, para abastecerse alcanza con salir caminando.
+        if LXEM.road.supplyOpen() and (config.isFreeRoam() or not LXEM.base.on()) then
             action(menu, config.isFreeRoam() and T("UI_LXEM_menu_roam", "Go out and explore (no destination)")
                 or T("UI_LXEM_menu_supply", "Go out for supplies (no raid)"), function() send(n, "LXEMSupply") end)
         end
@@ -534,11 +570,15 @@ function M.fill(menu, n)
     lazy(menu, L("IGUI_ExtractionMode_Quests", "QUESTS"), function(sub) fillQuests(sub, n, data) end)
     if not participant then
         lazy(menu, L("IGUI_ExtractionMode_BarterTrade", "BARTER TRADE"), function(sub) fillBarters(sub, n, data) end)
-        if data.garageDoorUnlocked == true or #(data.garageVehicles or {}) > 0 then
+        if not LXEM.base.on() and (data.garageDoorUnlocked == true or #(data.garageVehicles or {}) > 0) then
             lazy(menu, T("UI_LXEM_menu_garage", "Garage"), function(sub) fillGarage(sub, n, data) end)
         end
     end
     if data.state == config.STATE_HIDEOUT and LXEM.offline() then
+        if LXEM.base.supported() and ExtractionMode.Hideouts.isShared() then
+            lazy(menu, LXEM.base.on() and T("UI_LXEM_menu_move_back", "Go back to the old hideout") or T("UI_LXEM_menu_move", "Move to a real hideout"),
+                function(sub) fillMove(sub, n) end)
+        end
         lazy(menu, T("UI_LXEM_menu_rules", "Rules of this save"), fillRules)
     end
     lazy(menu, T("UI_LXEM_menu_view", "Windows and HUD"), function(sub)

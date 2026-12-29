@@ -48,6 +48,27 @@ function LXEM.noPickup(data)
     return nil
 end
 
+-- Ordenes propias, y las del original que no van en este modo. true = ya esta atendida.
+function LXEM.command(command, data, player, username, args, runtime, flares)
+    if command == "LXEMSupply" then
+        LXEM.road.startSupply(data, player, username, runtime)
+    elseif command == "LXEMRequestFlare" then
+        LXEM.requestFlare(data, player, username, flares, runtime)
+    elseif command == "LXEMMove" then
+        LXEM.base.move(player, args.real == true, runtime)
+    elseif command == "LXEMGiveCivilian" then
+        if not LXEM.civil.give(player) then
+            runtime.deliverLocalized(player, "Error", "UI_LXEM_err_civil", "The civilian is not next to you, or you do not carry enough.")
+        end
+    elseif LXEM.base.on() and player:getVehicle() ~= nil and (command == "SelectTown" or command == "SetReady" and args.ready == true) then
+        runtime.deliverLocalized(player, "Error", "UI_LXEM_err_base_car",
+            "Get out of the vehicle first. It stays parked outside: you leave through the door on foot and can drive it from there.")
+    else
+        return false
+    end
+    return true
+end
+
 -- Lado interfaz: lo que la autoridad publico en el estado de ese jugador.
 function LXEM.canRejoin(data)
     return data.lxemCanRejoin == true and data.lateJoinPendingSelf ~= true

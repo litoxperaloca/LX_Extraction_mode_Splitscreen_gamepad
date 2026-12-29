@@ -578,5 +578,160 @@
     "EN": "The helicopter is already on its way: you do not need another flare.",
     "ES": "El helicóptero ya está en camino: no hace falta otra bengala.",
     "RU": "Вертолёт уже в пути: ещё одна ракета не нужна."
+  },
+  "UI_LXEM_real": {
+    "EN": "Real hideout in new saves",
+    "ES": "Refugio real en partidas nuevas",
+    "RU": "Настоящее убежище в новых играх"
+  },
+  "UI_LXEM_real_tip": {
+    "EN": "A new save starts with the depot in Fallas Lake as its hideout: a building on the map, with beds and supplies, that can be attacked. In a save already started it is chosen from the hideout: Extraction Mode menu, Move to a real hideout.",
+    "ES": "Una partida nueva empieza con el depósito de Fallas Lake como refugio: un edificio del mapa, con camas y provisiones, que pueden atacar. En una partida ya empezada se elige desde el refugio: menú Extraction Mode, Mudarse a un refugio real.",
+    "RU": "Новая игра начинается со складом в Фоллас-Лейк в роли убежища: это здание на карте с кроватями и припасами, и его могут атаковать. В уже начатой игре выбирается из убежища: меню Extraction Mode, «Переехать в настоящее убежище»."
+  },
+  "UI_LXEM_sieges": {
+    "EN": "Attacks on the real hideout",
+    "ES": "Ataques al refugio real",
+    "RU": "Нападения на настоящее убежище"
+  },
+  "UI_LXEM_sieges_tip": {
+    "EN": "Every one or two days a horde, or a group of bandits if you have the Bandits mod, comes for the building. They break doors and windows: barricade them. It only happens with someone nearby.",
+    "ES": "Cada uno o dos días una horda, o un grupo de bandidos si tenés el mod Bandits, viene por el edificio. Rompen puertas y ventanas: tapialas. Solo pasa con alguien cerca.",
+    "RU": "Раз в один-два дня к зданию приходит орда или группа бандитов, если есть мод Bandits. Они ломают двери и окна: забейте их. Происходит, только когда кто-то рядом."
+  },
+  "UI_LXEM_civilians": {
+    "EN": "Civilians asking for help",
+    "ES": "Civiles que piden ayuda",
+    "RU": "Гражданские просят о помощи"
+  },
+  "UI_LXEM_civilians_tip": {
+    "EN": "Needs the Bandits mod. Now and then a civilian comes up to you outside and asks for something common. Whoever gives it becomes their leader: they follow and fight along.",
+    "ES": "Necesita el mod Bandits. Cada tanto un civil se te acerca afuera y pide algo común. El que se lo da pasa a ser su líder: lo sigue y pelea a su lado.",
+    "RU": "Нужен мод Bandits. Время от времени гражданский подходит к вам и просит что-то обычное. Кто даст, тот станет его лидером: он пойдёт следом и будет сражаться рядом."
+  },
+  "UI_LXEM_menu_move": {
+    "EN": "Move to a real hideout",
+    "ES": "Mudarse a un refugio real",
+    "RU": "Переехать в настоящее убежище"
+  },
+  "UI_LXEM_menu_move_back": {
+    "EN": "Go back to the old hideout",
+    "ES": "Volver al refugio de antes",
+    "RU": "Вернуться в прежнее убежище"
+  },
+  "UI_LXEM_menu_move_info": {
+    "EN": "The hideout becomes the depot in Fallas Lake: it can be attacked. Upgrades, fuel and quests move with you.",
+    "ES": "El refugio pasa a ser el depósito de Fallas Lake: lo pueden atacar. Mejoras, combustible y misiones se mudan con vos.",
+    "RU": "Убежищем станет склад в Фоллас-Лейк: его могут атаковать. Улучшения, топливо и задания переедут с вами."
+  },
+  "UI_LXEM_menu_move_info2": {
+    "EN": "What you stored and the garage vehicles stay in the current one. You can go back.",
+    "ES": "Lo que guardaste y los autos del garage quedan en el actual. Se puede volver.",
+    "RU": "Вещи и машины из гаража останутся в нынешнем. Можно вернуться."
+  },
+  "UI_LXEM_menu_move_back_info": {
+    "EN": "Upgrades, fuel and quests go back with you. What is stored here stays here.",
+    "ES": "Mejoras, combustible y misiones vuelven con vos. Lo guardado acá queda acá.",
+    "RU": "Улучшения, топливо и задания вернутся с вами. Вещи отсюда останутся здесь."
+  },
+  "UI_LXEM_menu_move_yes": {
+    "EN": "Yes, move there",
+    "ES": "Sí, mudarnos",
+    "RU": "Да, переехать"
+  },
+  "UI_LXEM_menu_move_back_yes": {
+    "EN": "Yes, go back to the old hideout",
+    "ES": "Sí, volver al refugio de antes",
+    "RU": "Да, вернуться в прежнее убежище"
+  },
+  "UI_LXEM_msg_base_on": {
+    "EN": "Your hideout is now the depot in Fallas Lake. Whatever you had stored stays in the old one.",
+    "ES": "Tu refugio ahora es el depósito de Fallas Lake. Lo que tenías guardado queda en el de antes.",
+    "RU": "Теперь ваше убежище - склад в Фоллас-Лейк. Ваши вещи остались в прежнем."
+  },
+  "UI_LXEM_msg_base_off": {
+    "EN": "You are back in the old hideout. Whatever you stored in Fallas Lake stays there.",
+    "ES": "Volviste al refugio de antes. Lo que guardaste en Fallas Lake queda allá.",
+    "RU": "Вы вернулись в прежнее убежище. Вещи в Фоллас-Лейк остались там."
+  },
+  "UI_LXEM_msg_base_ready": {
+    "EN": "The hideout has two beds, and supplies in the wooden crates and the fridge. Barricade it.",
+    "ES": "El refugio tiene dos camas, y provisiones en los cajones de madera y la heladera. Tapialo.",
+    "RU": "В убежище две кровати, припасы лежат в деревянных ящиках и холодильнике. Забейте окна и двери."
+  },
+  "UI_LXEM_err_base": {
+    "EN": "This save cannot use the real hideout.",
+    "ES": "Esta partida no puede usar el refugio real.",
+    "RU": "В этом сохранении настоящее убежище недоступно."
+  },
+  "UI_LXEM_err_base_car": {
+    "EN": "Get out of the vehicle first. It stays parked outside: you leave through the door on foot and can drive it from there.",
+    "ES": "Primero bajate del auto. Queda estacionado afuera: se sale por la puerta a pie y desde ahí lo podés manejar.",
+    "RU": "Сначала выйдите из машины. Она останется снаружи: вы выходите пешком и садитесь в неё уже там."
+  },
+  "UI_LXEM_err_civil": {
+    "EN": "The civilian is not next to you, or you do not carry enough.",
+    "ES": "El civil no está al lado tuyo, o no llevás suficiente.",
+    "RU": "Гражданского нет рядом, или у вас недостаточно вещей."
+  },
+  "UI_LXEM_siege_zombies": {
+    "EN": "A horde is coming for the hideout from the %1!",
+    "ES": "¡Viene una horda hacia el refugio desde el %1!",
+    "RU": "Орда идёт к убежищу! Направление: %1"
+  },
+  "UI_LXEM_siege_bandits": {
+    "EN": "Bandits are coming for the hideout from the %1!",
+    "ES": "¡Vienen bandidos por el refugio desde el %1!",
+    "RU": "Бандиты идут к убежищу! Направление: %1"
+  },
+  "UI_LXEM_siege_held": {
+    "EN": "The hideout held. Attacks survived: %1",
+    "ES": "El refugio aguantó. Ataques resistidos: %1",
+    "RU": "Убежище выстояло. Отбито атак: %1"
+  },
+  "UI_LXEM_civil_ask": {
+    "EN": "Please, can you spare %1 x %2?",
+    "ES": "Por favor, ¿te sobra %1 x %2?",
+    "RU": "Пожалуйста, не найдётся %1 x %2?"
+  },
+  "UI_LXEM_civil_thanks": {
+    "EN": "Thank you! I am with you now.",
+    "ES": "¡Gracias! Voy con vos.",
+    "RU": "Спасибо! Я с вами."
+  },
+  "UI_LXEM_civil_bye": {
+    "EN": "I understand. Good luck.",
+    "ES": "Entiendo. Suerte.",
+    "RU": "Понимаю. Удачи."
+  },
+  "UI_LXEM_msg_civil_joined": {
+    "EN": "%1 joined you. You are the leader.",
+    "ES": "%1 se unió a vos. Sos su líder.",
+    "RU": "%1 теперь с вами. Вы лидер."
+  },
+  "UI_LXEM_menu_civil_give": {
+    "EN": "Give the civilian %1 x %2",
+    "ES": "Darle al civil %1 x %2",
+    "RU": "Дать гражданскому %1 x %2"
+  },
+  "UI_LXEM_menu_civil_tip": {
+    "EN": "They join you and follow you: you are the leader. You carry %1.",
+    "ES": "Se une a vos y te sigue: sos su líder. Llevás %1.",
+    "RU": "Он пойдёт за вами: вы лидер. У вас есть: %1."
+  },
+  "UI_LXEM_menu_guard_on": {
+    "EN": "Set a guard post here",
+    "ES": "Poner un puesto de guardia acá",
+    "RU": "Поставить здесь пост охраны"
+  },
+  "UI_LXEM_menu_guard_off": {
+    "EN": "Remove the guard post here",
+    "ES": "Sacar el puesto de guardia de acá",
+    "RU": "Убрать отсюда пост охраны"
+  },
+  "UI_LXEM_menu_guard_tip": {
+    "EN": "The closest free companion comes to stand guard on this tile.",
+    "ES": "El compañero libre más cercano viene a cuidar esta casilla.",
+    "RU": "Ближайший свободный спутник встанет на охрану этой клетки."
   }
 }

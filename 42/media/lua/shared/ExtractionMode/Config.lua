@@ -41,4 +41,42 @@ function Config.pointInsideRaidArea(data, point)
     if mode == nil then mode = LXEM.road.raidMode(Config.value("RaidMode")) end
 ]=],
     },
+    {
+        id = "refugio_real_limites",
+        count = 1,
+        find = [=[
+function Config.hideoutCellBounds(value)
+    local point = Config.hideout(value)
+]=],
+        repl = [=[
+function Config.hideoutCellBounds(value)
+    local point = Config.hideout(value)
+    local lxemBounds = LXEM.base.bounds(point)
+    if lxemBounds then return lxemBounds end
+]=],
+    },
+    {
+        id = "refugio_real_isHideoutGarageDoorSquare",
+        count = 1,
+        find = [=[
+function Config.isHideoutGarageDoorSquare(square)
+    if square == nil then return false end
+]=],
+        repl = [=[
+function Config.isHideoutGarageDoorSquare(square)
+    if square == nil or LXEM.base.on() then return false end
+]=],
+    },
+    {
+        id = "refugio_real_isHideoutGarageProtectedSquare",
+        count = 1,
+        find = [=[
+function Config.isHideoutGarageProtectedSquare(square)
+    if square == nil then return false end
+]=],
+        repl = [=[
+function Config.isHideoutGarageProtectedSquare(square)
+    if square == nil or LXEM.base.on() then return false end
+]=],
+    },
 })

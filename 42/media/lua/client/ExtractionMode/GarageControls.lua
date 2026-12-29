@@ -62,7 +62,7 @@ local function playerOnControlTile(player)
 ]=],
         repl = [=[
 local function playerOnControlTile(player)
-    if player ~= nil and not LXEM.nearHideout(player:getX(), player:getY()) then return false end
+    if LXEM.awayFromGarage(player) then return false end
     local point = controlPoint(player)
 ]=],
     },

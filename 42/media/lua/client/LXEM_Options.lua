@@ -28,6 +28,9 @@ local tRoad = opts:addTickBox("MAP_HIDEOUT", getText("UI_LXEM_road"), true, getT
 local tWin = opts:addTickBox("HELI_WINS", getText("UI_LXEM_win"), true, getText("UI_LXEM_win_tip"))
 local tBite = opts:addTickBox("BITE_CHECK", getText("UI_LXEM_bite"), true, getText("UI_LXEM_bite_tip"))
 local tDeath = opts:addTickBox("DEATH_CLOSES", getText("UI_LXEM_deathcloses"), false, getText("UI_LXEM_deathcloses_tip"))
+local tReal = opts:addTickBox("REAL_HIDEOUT", getText("UI_LXEM_real"), false, getText("UI_LXEM_real_tip"))
+local tSieges = opts:addTickBox("SIEGES", getText("UI_LXEM_sieges"), true, getText("UI_LXEM_sieges_tip"))
+local tCivil = opts:addTickBox("CIVILIANS", getText("UI_LXEM_civilians"), true, getText("UI_LXEM_civilians_tip"))
 
 opts.apply = function(self)
     LXEM.options.compactHud = (tCompact:getValue() == true)
@@ -40,6 +43,9 @@ opts.apply = function(self)
     LXEM.options.heliWins = (tWin:getValue() == true)
     LXEM.options.biteCheck = (tBite:getValue() == true)
     LXEM.options.deathCloses = (tDeath:getValue() == true)
+    LXEM.options.realHideout = (tReal:getValue() == true)
+    LXEM.options.sieges = (tSieges:getValue() == true)
+    LXEM.options.civilians = (tCivil:getValue() == true)
     LXEM.options.partnerArrow = (tPartner:getValue() == true)
 end
 

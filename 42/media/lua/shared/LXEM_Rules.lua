@@ -21,6 +21,8 @@ LXEM.RULES = {
     { "heliWins", "UI_LXEM_win", "Leaving by helicopter wins the game" },
     { "biteCheck", "UI_LXEM_bite", "No boarding while bitten" },
     { "deathCloses", "UI_LXEM_deathcloses", "A death closes that destination" },
+    { "sieges", "UI_LXEM_sieges", "Attacks on the real hideout" },
+    { "civilians", "UI_LXEM_civilians", "Civilians asking for help" },
 }
 LXEM.RAID_MODES = {
     { "UI_LXEM_mode_save", "The one this save has" },
@@ -45,8 +47,8 @@ end
 function LXEM.ruleIsOwn(name)
     if saved == nil then return false end
     if name ~= nil then return saved[name] ~= nil end
-    for _ in pairs(saved) do return true end
-    return false
+    for _, rule in ipairs(LXEM.RULES) do if saved[rule[1]] ~= nil then return true end end
+    return saved.raidMode ~= nil
 end
 
 -- value = nil: volver a seguir las opciones del mod.

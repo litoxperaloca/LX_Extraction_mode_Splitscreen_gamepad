@@ -62,6 +62,7 @@ end
 
 -- Vale para la proxima salida; la salida en curso recuerda con que regla empezo.
 function R.wanted()
+    if LXEM.base.on() then return true end -- el refugio real es ese edificio
     if LXEM.rule("mapHideout") == false or not LXEM.offline() or not LXEM.patched("Authority", "camino_salida")
         or not LXEM.patched("Config", "viajando_todo_el_mapa_vale") then return false end
     local hideouts = ExtractionMode.Hideouts
@@ -99,7 +100,7 @@ end
 
 -- Se puede salir sin elegir pueblo?
 function R.supplyOpen()
-    return R.wanted() and LXEM.patched("Authority", "abastecer_comando") and LXEM.patched("Config", "destino_abastecer")
+    return R.wanted() and LXEM.patched("Authority", "comandos_propios") and LXEM.patched("Config", "destino_abastecer")
         and LXEM.patched("Logistics", "abastecer_siempre_disponible")
 end
 
@@ -281,6 +282,7 @@ function R.leaves(data, username, position)
 end
 
 function R.carLeaves(data, vehicle, position)
+    if R.on(data) and LXEM.base.on() then return false end -- el auto queda en la calle y se entra caminando
     if not R.on(data) then return not config().pointInsideRaidBounds(data.selectedTownKey, position) end
     if not near(position, R.CAR_RADIUS) and not inBuilding(position) then return false end
     local seated = false

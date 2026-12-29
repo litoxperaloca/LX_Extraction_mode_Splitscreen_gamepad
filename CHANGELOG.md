@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.3.0
+
+- Real hideout (optional, per save): the Fallas Lake depot becomes the hideout itself, with its own kitchen, fridge and bathroom, two beds and starting supplies. You walk in and out and roam without a raid. Upgrades, fuel, deliveries and quests move with you; what you stored and the garage vehicles stay in the old hideout, and you can go back at any time. A mod option starts new saves there.
+- In the real hideout there is no zombie clean-up and nothing is indestructible. It has the town's power and water while they last, and the hideout generator after that. The town refresh of the original never touches it.
+- Attacks on the real hideout: every 20 to 44 hours a horde that grows with the days and the defenders, or a group of bandits (Bandits mod), with a warning that says from which side. It waits until someone is nearby.
+- Civilians asking for help (Bandits mod): one comes up to a player outside and asks for something common. Whoever gives it becomes the leader and the civilian follows them. If nobody does, they leave.
+- Guard posts for companions, from the context menu.
+
 ## v1.2.0
 
 - Fixed: when a player died in a raid, the other one could not choose that destination, nor go out with no destination (it was treated as one more raid). Both stay open now, also in saves that already had the lock. "A death closes that destination" brings the original rule back.

@@ -15,13 +15,15 @@
       LXEM_Sound    musica y helicoptero para quien sigue en la incursion
       LXEM_Couch    volver a la incursion, otra bengala
       LXEM_War / LXEM_Road / LXEM_Escape   bandidos, refugio en el mapa, victoria en helicoptero
+      LXEM_Base / LXEM_Siege / LXEM_Civil  refugio real, ataques al refugio, civiles que se unen
     Aca queda lo que usan todos: jugadores, pantalla, limitadores y textos.
 ]]
 
 LXEM = LXEM or {}
 -- Valores por defecto; LXEM_Options.lua los pisa con lo que elija el jugador.
 LXEM.options = LXEM.options or { compactHud = true, couchRejoin = true, contextMenu = true, partnerArrow = true,
-    raidBandits = true, banditsHeli = true, mapHideout = true, heliWins = true, biteCheck = true, deathCloses = false, raidMode = 1 }
+    raidBandits = true, banditsHeli = true, mapHideout = true, heliWins = true, biteCheck = true, deathCloses = false, sieges = true, civilians = true,
+    realHideout = false, raidMode = 1 }
 
 require("LXEM_Patch").install(LXEM, require("LXEM_Target"), "Load")
 
@@ -195,7 +197,7 @@ function LXEM.headingShort(dx, dy)
     return ""
 end
 
-for _, name in ipairs({ "Rules", "Perf", "Pad", "Panels", "Hud", "Sound", "Couch", "War", "Road", "Escape" }) do
+for _, name in ipairs({ "Rules", "Perf", "Pad", "Panels", "Hud", "Sound", "Couch", "War", "Road", "Escape", "Base", "Siege", "Civil" }) do
     require("LXEM_" .. name)
 end
 
