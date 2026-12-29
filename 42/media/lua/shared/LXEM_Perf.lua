@@ -15,7 +15,7 @@ LXEM = LXEM or {} -- lo carga LXEM_Core al final
 -- La corriente se propaga hasta 100 casillas mas alla de la celda del refugio.
 local MARGIN = 120
 
-local known, minX, minY, maxX, maxY = nil, 0, 0, -1, -1
+local known, areas = nil, {} -- minX, minY, maxX, maxY de cada refugio
 
 -- true si (x, y) esta en la celda de algun refugio o cerca. Sin refugios registrados todavia, tambien.
 function LXEM.nearHideout(x, y)
@@ -24,15 +24,26 @@ function LXEM.nearHideout(x, y)
     local list = hideouts.all() -- es la misma tabla mientras no cambie
     if list ~= known then
         known = list
-        minX, minY, maxX, maxY = math.huge, math.huge, -math.huge, -math.huge
+        areas = {}
         local size = ExtractionMode.Config.MAP_CELL_SIZE
         for _, record in ipairs(list) do
-            minX, maxX = math.min(minX, record.cellX * size), math.max(maxX, (record.cellX + 1) * size)
-            minY, maxY = math.min(minY, record.cellY * size), math.max(maxY, (record.cellY + 1) * size)
+            local area = { record.cellX * size - MARGIN, record.cellY * size - MARGIN,
+                (record.cellX + 1) * size + MARGIN, (record.cellY + 1) * size + MARGIN }
+            if #areas < 4 then
+                areas[#areas + 1] = area
+            else -- un servidor con un refugio por jugador: todos juntos, fuera del mapa
+                local last = areas[4]
+                last[1], last[2] = math.min(last[1], area[1]), math.min(last[2], area[2])
+                last[3], last[4] = math.max(last[3], area[3]), math.max(last[4], area[4])
+            end
         end
     end
-    if #list == 0 then return true end
-    return x >= minX - MARGIN and x < maxX + MARGIN and y >= minY - MARGIN and y < maxY + MARGIN
+    if #areas == 0 then return true end
+    for index = 1, #areas do
+        local area = areas[index]
+        if x >= area[1] and x < area[3] and y >= area[2] and y < area[4] then return true end
+    end
+    return false
 end
 
 local watchers, complained = {}, {}

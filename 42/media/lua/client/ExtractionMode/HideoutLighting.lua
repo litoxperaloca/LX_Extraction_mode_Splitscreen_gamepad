@@ -66,4 +66,15 @@ local function showLockedMessage(object, who)
             showLockedMessage(light, self.player)
 ]=],
     },
+    {
+        id = "refugio_real_luces_comunes",
+        count = 1,
+        find = [=[
+function Lighting.switchInsideHideout(object)
+]=],
+        repl = [=[
+function Lighting.switchInsideHideout(object)
+    if LXEM.base.on() then return false end
+]=],
+    },
 })

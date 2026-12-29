@@ -109,21 +109,6 @@ local function endBoarding(lxemDown)
 ]=],
     },
     {
-        id = "pedir_otra_bengala",
-        count = 1,
-        find = [=[
-    if command == "FireFlare" then
-        Util.log("Flare request from]=],
-        repl = [=[
-    if command == "LXEMRequestFlare" then
-        LXEM.requestFlare(data, player, username, RaidFlares, RaidRuntime)
-        return
-    end
-
-    if command == "FireFlare" then
-        Util.log("Flare request from]=],
-    },
-    {
         id = "volver_comando",
         group = "volver",
         count = 1,
@@ -530,22 +515,6 @@ function RaidRuntime.chooseLateJoinInsertion(data, vehicleInsertion)
 ]=],
     },
     {
-        id = "abastecer_comando",
-        needs = "camino",
-        count = 1,
-        find = [=[
-    if command == "SetReady" then
-        RaidRuntime.handleSetReadyCommand(]=],
-        repl = [=[
-    if command == "LXEMSupply" then
-        LXEM.road.startSupply(data, player, username, RaidRuntime)
-        return
-    end
-
-    if command == "SetReady" then
-        RaidRuntime.handleSetReadyCommand(]=],
-    },
-    {
         id = "sin_helicoptero",
         count = 1,
         find = [=[
@@ -638,6 +607,30 @@ end
             return
         end
         local square = player:getCurrentSquare()
+]=],
+    },
+    {
+        id = "comandos_propios",
+        count = 1,
+        find = [=[
+    if username == "" then return end
+
+    if command == "SelectTransportProvider"]=],
+        repl = [=[
+    if username == "" then return end
+    if LXEM.command(command, data, player, username, args, RaidRuntime, RaidFlares) then return end
+
+    if command == "SelectTransportProvider"]=],
+    },
+    {
+        id = "refugio_real_libre",
+        count = 1,
+        find = [=[
+function RaidRuntime.shouldEnforceHideout(player)
+]=],
+        repl = [=[
+function RaidRuntime.shouldEnforceHideout(player)
+    if LXEM.base.free(player) then return false end
 ]=],
     },
 })

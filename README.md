@@ -2,7 +2,7 @@
 
 ![LX Extraction Mode Split-Screen + Gamepad [B42]](42/poster.png)
 
-`Project Zomboid B42.21+` · `v1.2.0` · `CC0`
+`Project Zomboid B42.21+` · `v1.3.0` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -25,6 +25,9 @@ Splitscreen / split screen / local couch co-op and gamepad support for the Extra
 - **Where your partner is** — A line above each HUD says how far the other player is and in which direction ("P2: 120 m NE", with an arrow). It hides when you are together.
 - **Each save has its own rules** — The hideout on the map, the bandits, the helicopter and the raid mode follow the mod options, and each save can choose its own from the hideout: context menu → Extraction Mode → Rules of this save.
 - **A death no longer closes the destination** — The original locks the town where someone died for a while, and that also locked going out with no destination. The other player can now go back right away. The old behaviour is one of the rules.
+- **A real hideout, if you want it** — A save can move to the Fallas Lake depot for good: the building itself becomes the hideout, with its kitchen, fridge, bathroom and shelves, plus two beds and starting supplies. You walk in and out, roam freely without a raid, and nothing in it is indestructible. Upgrades, fuel and quests move with you; what you stored and the garage vehicles stay in the old one, and you can go back. Context menu → Extraction Mode → Move to a real hideout, or a mod option for new saves.
+- **It can be attacked** — Every one or two days a horde, or a group of bandits, comes for the real hideout from one side. Zombies break doors and windows as usual, so barricade. The original hideout is outside the map and nobody can reach it.
+- **Civilians asking for help** — With the Bandits mod, now and then a civilian comes up to you outside and asks for something common. Whoever gives it becomes their leader. You can set guard posts for your companions.
 - **Fixes** — Quest item rewards go to whoever turned the quest in, player 2 no longer drops out of the raid when a save is loaded, fuel is refunded if the vehicle cannot be staged, typing a vehicle name is no longer erased, and the extraction music and helicopter keep playing for whoever is still in the raid.
 - **Lighter** — With two players apart, twice as much map is loaded, and for every tile of it the original worked out again where the hideout is: that was the main source of stutter. It now checks once and moves on. Panels, map overlays and rope markers no longer rebuild everything every frame, and the search for a helicopter clearing is not repeated in full every second.
 - **Nothing of Extraction Mode is redistributed** — Its files are read from your installed copy and patched in memory. If an update changes a snippet, only that part goes back to the original, with a notice on screen and the detail in console.txt.
@@ -35,7 +38,7 @@ X opens the context menu with an Extraction Mode section; D-pad right opens the 
 
 ### Options
 
-Main menu → Options → MODS. **Compact HUD with a gamepad** hides the HUD buttons a controller cannot press. **Rejoin a raid in progress**, the **context menu**, **bandits in every raid**, the **fight for the helicopter**, the **hideout on the map**, **winning by helicopter**, the **bite check** and **where your partner is** can each be turned off. **A death closes that destination** brings back the original lock. **Raid mode** switches between normal raids and Free Roam. The rules can also be chosen for a single save, from the hideout.
+Main menu → Options → MODS. **Compact HUD with a gamepad** hides the HUD buttons a controller cannot press. **Rejoin a raid in progress**, the **context menu**, **bandits in every raid**, the **fight for the helicopter**, the **hideout on the map**, **winning by helicopter**, the **bite check** and **where your partner is** can each be turned off. **A death closes that destination** brings back the original lock. **Raid mode** switches between normal raids and Free Roam. **Real hideout in new saves**, the **attacks on it** and the **civilians** have their own switches. The rules can also be chosen for a single save, from the hideout.
 
 ### Installing
 
@@ -43,7 +46,7 @@ Copy the folder to `Zomboid/mods/` (or subscribe on the Workshop) and enable it 
 
 ### Known limits
 
-The world editors (raid locations, quests, barters, contacts) need a mouse and keyboard. The compass, light column and beacon lights only exist in the Viewpoint mod's views and follow player 1. On multiplayer servers, the rule fixes only apply if the server runs this mod.
+The world editors (raid locations, quests, barters, contacts) need a mouse and keyboard. The compass, light column and beacon lights only exist in the Viewpoint mod's views and follow player 1. On multiplayer servers, the rule fixes only apply if the server runs this mod. The real hideout, its attacks and the civilians are for singleplayer and split-screen; in the real hideout there is no virtual garage, vehicles are parked outside.
 
 ---
 
@@ -64,6 +67,9 @@ Pantalla dividida (splitscreen, split screen, coop local de sillón) y mando par
 - **Dónde está tu compañero** — Un renglón arriba de cada HUD dice a cuánto está el otro jugador y para qué lado ("J2: 120 m NE", con una flecha). Se oculta cuando están juntos.
 - **Cada partida con sus reglas** — El refugio en el mapa, los bandidos, el helicóptero y el modo de incursión siguen a las opciones del mod, y cada partida puede elegir las suyas desde el refugio: menú contextual → Extraction Mode → Reglas de esta partida.
 - **Una muerte ya no cierra el destino** — El original bloquea por un tiempo el pueblo donde murió alguien, y eso también bloqueaba salir sin destino. Ahora el otro jugador puede volver enseguida. Lo de antes quedó como una de las reglas.
+- **Un refugio real, si querés** — Una partida se puede mudar del todo al depósito de Fallas Lake: el refugio pasa a ser el edificio, con su cocina, heladera, baño y estanterías, más dos camas y provisiones para empezar. Se entra y se sale caminando, se anda libre sin estar de incursión y nada es indestructible. Mejoras, combustible y misiones se mudan con vos; lo guardado y los autos del garage quedan en el de antes, y se puede volver. Menú contextual → Extraction Mode → Mudarse a un refugio real, o una opción del mod para partidas nuevas.
+- **Lo pueden atacar** — Cada uno o dos días una horda, o un grupo de bandidos, viene por el refugio real desde un lado. Los zombis rompen puertas y ventanas como siempre, así que hay que tapiar. El refugio del original está fuera del mapa y ahí no llega nadie.
+- **Civiles que piden ayuda** — Con el mod Bandits, cada tanto un civil se te acerca afuera y pide algo común. El que se lo da pasa a ser su líder. Se pueden poner puestos de guardia para los compañeros.
 - **Arreglos** — Los premios de misión van a quien la entrega, el jugador 2 ya no queda fuera de la raid al cargar la partida, se devuelve la nafta si el vehículo no se puede preparar, ya no se borra el nombre que estás escribiendo, y la música y el helicóptero siguen sonando para quien todavía está en la raid.
 - **Más liviano** — Con los jugadores separados se carga el doble de mapa, y por cada casilla el original volvía a averiguar dónde está el refugio: de ahí salía la mayor parte de los tirones. Ahora mira una vez y sigue. Los paneles, las marcas del mapa y las de la soga ya no se rehacen en cada cuadro, y la búsqueda de un claro para el helicóptero no se repite entera cada segundo.
 - **No se redistribuye nada de Extraction Mode** — Sus archivos se leen de tu copia instalada y se parchean en memoria. Si una actualización cambia un fragmento, solo esa parte vuelve a ser la del original, con un aviso en pantalla y el detalle en console.txt.
@@ -74,7 +80,7 @@ X abre el menú contextual con una sección Extraction Mode; cruceta derecha abr
 
 ### Opciones
 
-Menú principal → Opciones → MODS. **HUD compacto con mando** oculta los botones que un mando no puede apretar. **Volver a una raid en curso**, el **menú contextual**, los **bandidos en cada incursión**, la **pelea por el helicóptero**, el **refugio en el mapa**, **ganar con el helicóptero**, el **control de mordidas** y **dónde está tu compañero** se pueden apagar por separado. **Una muerte cierra ese destino** devuelve el bloqueo del original. **Modo de incursión** cambia entre incursiones normales y Free Roam. Las reglas también se pueden elegir para una sola partida, desde el refugio.
+Menú principal → Opciones → MODS. **HUD compacto con mando** oculta los botones que un mando no puede apretar. **Volver a una raid en curso**, el **menú contextual**, los **bandidos en cada incursión**, la **pelea por el helicóptero**, el **refugio en el mapa**, **ganar con el helicóptero**, el **control de mordidas** y **dónde está tu compañero** se pueden apagar por separado. **Una muerte cierra ese destino** devuelve el bloqueo del original. **Modo de incursión** cambia entre incursiones normales y Free Roam. **Refugio real en partidas nuevas**, los **ataques** y los **civiles** tienen su propio interruptor. Las reglas también se pueden elegir para una sola partida, desde el refugio.
 
 ### Instalación
 
@@ -82,7 +88,7 @@ Copiá la carpeta a `Zomboid/mods/` (o suscribite en el Workshop) y activalo **d
 
 ### Límites conocidos
 
-Los editores del mundo (lugares de raid, misiones, trueques y contactos) necesitan ratón y teclado. La brújula, la columna y las luces de baliza solo existen en las vistas del mod Viewpoint y siguen al jugador 1. En un servidor, los arreglos de reglas solo valen si el servidor tiene este mod.
+Los editores del mundo (lugares de raid, misiones, trueques y contactos) necesitan ratón y teclado. La brújula, la columna y las luces de baliza solo existen en las vistas del mod Viewpoint y siguen al jugador 1. En un servidor, los arreglos de reglas solo valen si el servidor tiene este mod. El refugio real, sus ataques y los civiles son para un jugador y pantalla dividida; en el refugio real no hay garage virtual, los autos quedan estacionados afuera.
 
 ---
 
@@ -103,6 +109,9 @@ Los editores del mundo (lugares de raid, misiones, trueques y contactos) necesit
 - **Где напарник** — Строка над каждым HUD показывает расстояние и направление до второго игрока («И2: 120 м СВ» и стрелка).
 - **Свои правила в каждом сохранении** — Убежище на карте, бандиты, вертолёт и режим рейдов следуют настройкам мода, но в убежище можно выбрать правила только для этого сохранения.
 - **Смерть больше не закрывает место** — Второй игрок может вернуться туда сразу. Прежнее поведение осталось одним из правил.
+- **Настоящее убежище, по желанию** — Можно переехать в склад в Фоллас-Лейк: само здание становится убежищем, с кухней, холодильником, ванной, двумя кроватями и припасами. Входите и выходите пешком, ничего неразрушимого там нет. Улучшения, топливо и задания переезжают, вещи и машины из гаража остаются в прежнем, и можно вернуться.
+- **Его могут атаковать** — Раз в один-два дня приходит орда или группа бандитов. Забивайте двери и окна.
+- **Гражданские просят о помощи** — С модом Bandits к вам иногда подходит гражданский и просит что-то обычное. Кто даст, тот станет его лидером. Спутникам можно ставить посты охраны.
 - **Исправления** — Награды получает тот, кто сдал задание; второй игрок не выпадает из рейда при загрузке; топливо возвращается, если машину не удалось подготовить.
 - **Легче** — При загрузке карты оригинал для каждой клетки заново вычислял, где убежище: отсюда были рывки на разделённом экране. Теперь проверка одна. Панели и метки не перестраиваются каждый кадр.
 - **Файлы Extraction Mode не распространяются** — Они читаются из вашей копии и изменяются в памяти.
