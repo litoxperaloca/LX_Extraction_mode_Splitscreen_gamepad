@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/AdminPanel.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -70,32 +70,9 @@ local function player() return LXEM.player(LXEM.adminNum) end
 ]=],
     },
     {
-        id = "contexto_submit",
-        group = "admin",
-        count = 1,
-        find = [=[
-function Panel:submit(action, row, confirmed)
-]=],
-        repl = [=[
-function Panel:submit(action, row, confirmed)
-    LXEM.adminNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_request",
-        group = "admin",
-        count = 1,
-        find = [=[
-function Panel:request(action, row)
-]=],
-        repl = [=[
-function Panel:request(action, row)
-    LXEM.adminNum = self.lxemNum
-]=],
-    },
-    {
         id = "dialogo_en_su_mitad",
-        group = "admin",
+        group = "dialogo",
+        needs = "admin",
         count = 1,
         find = [=[
     local modal = ISModalDialog:new(10, 10, 620, 165, text, true, self, Panel.onConfirm,
@@ -107,7 +84,8 @@ function Panel:request(action, row)
     },
     {
         id = "dialogo_en_su_mitad_pos",
-        group = "admin",
+        group = "dialogo",
+        needs = "admin",
         count = 1,
         find = [=[
     modal:setX(math.max(10, (getCore():getScreenWidth() - modal.width) / 2))
@@ -122,7 +100,6 @@ function Panel:request(action, row)
     },
     {
         id = "no_perder_la_fila",
-        group = "admin",
         count = 1,
         find = [=[
     self.roster:clear()
@@ -136,32 +113,22 @@ function Panel:request(action, row)
 ]=],
     },
     {
-        id = "acciones_del_jugador",
-        group = "admin",
-        count = 1,
-        find = [=[
-    local panel = window(Actions, 850, 720)
-]=],
-        repl = [=[
-    LXEM.adminNum = self.lxemNum
-    local panel = window(Actions, 850, 720)
-]=],
-    },
-    {
         id = "acciones_con_foco",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
+panel:setAlwaysOnTop(true)
     self.actions = panel
 ]=],
         repl = [=[
+panel:setAlwaysOnTop(true)
     self.actions = panel
     LXEM.ready(panel, self.lxemNum, panel.closeButton)
 ]=],
     },
     {
         id = "editores_piden_raton",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     self.locationEditorButton:setTooltip("Open raid location, quest, barter and contact editors for this world.")
@@ -174,7 +141,7 @@ function Panel:request(action, row)
     },
     {
         id = "fila_elegida_con_mando",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
         local hovered = list.mouseoverselected == item.index and list:isMouseOver()
@@ -187,7 +154,7 @@ function Panel:request(action, row)
     },
     {
         id = "lista_con_mando",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     self:addChild(self.roster)
@@ -201,8 +168,8 @@ function Panel:request(action, row)
 ]=],
     },
     {
-        id = "contexto_prerender",
-        group = "admin",
+        id = "editores_piden_raton_boton",
+        needs = "admin",
         count = 1,
         find = [=[
 function Panel:prerender()
@@ -210,14 +177,12 @@ function Panel:prerender()
 ]=],
         repl = [=[
 function Panel:prerender()
-    LXEM.adminNum = self.lxemNum
     if not visible() then self:close(); return end
     self.locationEditorButton.enable = not LXEM.hasPad(self.lxemNum)
 ]=],
     },
     {
         id = "subtitulo_que_entra",
-        group = "admin",
         count = 1,
         find = [=[
     self:drawTextCentre("Server-wide recovery and player controls. Independent of Debug Logging.", self.width / 2,]=],
@@ -226,7 +191,7 @@ function Panel:prerender()
     },
     {
         id = "acciones_cerrar",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
 function Actions:close()
@@ -239,8 +204,8 @@ function Actions:close()
 ]=],
     },
     {
-        id = "acciones_contexto",
-        group = "admin",
+        id = "acciones_siguen_el_foco",
+        needs = "admin",
         count = 1,
         find = [=[
 function Actions:prerender()
@@ -248,26 +213,13 @@ function Actions:prerender()
 ]=],
         repl = [=[
 function Actions:prerender()
-    LXEM.adminNum = LXEM.panelNum(self)
     if not visible() then self:close(); return end
     LXEM.followFocus(self, self.contents)
 ]=],
     },
     {
-        id = "refugios_del_jugador",
-        group = "admin",
-        count = 1,
-        find = [=[
-    local panel = window(HideoutBrowser, 680, 520)
-]=],
-        repl = [=[
-    LXEM.adminNum = self.lxemNum
-    local panel = window(HideoutBrowser, 680, 520)
-]=],
-    },
-    {
         id = "refugios_con_foco",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     self.hideoutBrowser = panel
@@ -281,7 +233,7 @@ function Actions:prerender()
     },
     {
         id = "refugios_cerrar",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
 function HideoutBrowser:close()
@@ -295,19 +247,19 @@ function HideoutBrowser:close()
     },
     {
         id = "refugios_lista",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     self:addChild(self.list)
-]=],
+    self.reassignButton = ]=],
         repl = [=[
     self:addChild(self.list)
     LXEM.bindList(self, self.list)
-]=],
+    self.reassignButton = ]=],
     },
     {
         id = "refugios_boton",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     button(self, 16, self.height - 42, self.width - 32, 28, "CLOSE", HideoutBrowser.close)
@@ -317,15 +269,17 @@ function HideoutBrowser:close()
 ]=],
     },
     {
-        id = "refugios_contexto",
+        id = "de_quien_es_cada_metodo",
         group = "admin",
         count = 1,
         find = [=[
-function HideoutBrowser:prerender()
+ExtractionMode.AdminPanel = Panel
+return Panel
 ]=],
         repl = [=[
-function HideoutBrowser:prerender()
-    LXEM.adminNum = LXEM.panelNum(self)
+for _, class in ipairs({ Panel, Actions, HideoutBrowser }) do LXEM.own(class, "adminNum") end
+ExtractionMode.AdminPanel = Panel
+return Panel
 ]=],
     },
     {

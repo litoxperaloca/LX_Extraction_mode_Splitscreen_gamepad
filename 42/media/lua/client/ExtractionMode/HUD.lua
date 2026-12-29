@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/HUD.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -31,17 +31,31 @@ end]=],
 ]=],
     },
     {
-        id = "admin_solo_con_raton",
+        id = "de_quien_es_cada_metodo",
         group = "hud",
         count = 1,
         find = [=[
+ExtractionMode.HUD = HUD
+return HUD
+]=],
+        repl = [=[
+LXEM.own(HUD, "hudNum")
+ExtractionMode.HUD = HUD
+return HUD
+]=],
+    },
+    {
+        id = "admin_solo_con_raton",
+        count = 1,
+        find = [=[
+local function adminVisible()
     return state().adminEnabled == true and]=],
         repl = [=[
+local function adminVisible()
     return (LXEM.hudNum or 0) == 0 and not LXEM.hudCompact(0) and state().adminEnabled == true and]=],
     },
     {
         id = "debug_solo_con_raton",
-        group = "hud",
         count = 1,
         find = [=[
 self.debugButton:setVisible(data.debugEnabled == true)]=],
@@ -51,7 +65,6 @@ self.debugButton:setVisible((self.playerNum or 0) == 0 and not LXEM.hudCompact(0
     },
     {
         id = "posicion_en_su_mitad",
-        group = "hud",
         count = 1,
         find = [=[
 local function positionLeftOfMiniMap(miniMap, width, height, screenWidth, screenHeight)
@@ -65,116 +78,8 @@ local function positionLeftOfMiniMap(miniMap, width, height, screenWidth, screen
 ]=],
     },
     {
-        id = "contexto_onAction",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:onAction()
-]=],
-        repl = [=[
-function HUD:onAction()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_onOptOut",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:onOptOut()
-]=],
-        repl = [=[
-function HUD:onOptOut()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_onTown",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:onTown()
-]=],
-        repl = [=[
-function HUD:onTown()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_onUpgrades",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:onUpgrades()
-]=],
-        repl = [=[
-function HUD:onUpgrades()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_onQuests",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:onQuests()
-]=],
-        repl = [=[
-function HUD:onQuests()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_onToggleMinimized",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:onToggleMinimized()
-]=],
-        repl = [=[
-function HUD:onToggleMinimized()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_prerender",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:prerender()
-]=],
-        repl = [=[
-function HUD:prerender()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_textFlow",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:textFlow()
-]=],
-        repl = [=[
-function HUD:textFlow()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
-        id = "contexto_updateTextLayout",
-        group = "hud",
-        count = 1,
-        find = [=[
-function HUD:updateTextLayout()
-]=],
-        repl = [=[
-function HUD:updateTextLayout()
-    LXEM.hudNum = self.playerNum or 0
-]=],
-    },
-    {
         id = "volver_a_la_raid",
-        group = "hud",
+        group = "volver",
         count = 1,
         find = [=[
     local data = state()
@@ -193,8 +98,7 @@ function HUD:updateTextLayout()
     },
     {
         id = "destino_del_jugador",
-        group = "hud",
-        count = 1,
+        count = "*",
         find = [=[
         ExtractionMode.openTownPicker()
 ]=],
@@ -237,7 +141,6 @@ ExtractionMode.Client.sendCommand(player, "SetReady",
     },
     {
         id = "optout_del_jugador",
-        group = "hud",
         count = 1,
         find = [=[
     if not ExtractionMode.UIVisibility.canOpen(0) then return end
@@ -248,8 +151,7 @@ ExtractionMode.Client.sendCommand(player, "SetReady",
     },
     {
         id = "refugio_del_jugador",
-        group = "hud",
-        count = 1,
+        count = "*",
         find = [=[
 ExtractionMode.openHideoutSocial(0)]=],
         repl = [=[
@@ -257,8 +159,7 @@ ExtractionMode.openHideoutSocial(self.playerNum or 0)]=],
     },
     {
         id = "toggle_destino",
-        group = "hud",
-        count = 1,
+        count = "*",
         find = [=[
 ExtractionMode.toggleTownPicker()]=],
         repl = [=[
@@ -266,8 +167,7 @@ ExtractionMode.toggleTownPicker(self.playerNum)]=],
     },
     {
         id = "toggle_mejoras",
-        group = "hud",
-        count = 1,
+        count = "*",
         find = [=[
 ExtractionMode.toggleUpgradePanel()]=],
         repl = [=[
@@ -275,8 +175,7 @@ ExtractionMode.toggleUpgradePanel(self.playerNum)]=],
     },
     {
         id = "toggle_contactos",
-        group = "hud",
-        count = 1,
+        count = "*",
         find = [=[
 ExtractionMode.toggleQuestPanel()]=],
         repl = [=[
@@ -284,7 +183,7 @@ ExtractionMode.toggleQuestPanel(self.playerNum)]=],
     },
     {
         id = "minimizado_por_jugador",
-        group = "hud",
+        needs = "hud",
         count = 1,
         find = [=[
     ExtractionMode.HUDMinimized = self.minimized
@@ -295,7 +194,6 @@ ExtractionMode.toggleQuestPanel(self.playerNum)]=],
     },
     {
         id = "medidas_de_su_mitad",
-        group = "hud",
         count = 1,
         find = [=[
 getPlayerScreenWidth(0), getPlayerScreenHeight(0)]=],
@@ -304,6 +202,7 @@ getPlayerScreenWidth(self.playerNum or 0), getPlayerScreenHeight(self.playerNum 
     },
     {
         id = "boton_volver_a_la_raid",
+        group = "volver",
         count = 1,
         find = [=[
         if data.lateJoinPendingSelf == true then
@@ -320,21 +219,21 @@ getPlayerScreenWidth(self.playerNum or 0), getPlayerScreenHeight(self.playerNum 
     },
     {
         id = "compacto_con_mando",
-        group = "hud",
         count = 1,
         find = [=[
     self.action:setVisible(buttonVisible)
+    self.optOutAction:setVisible(optOutVisible)
 ]=],
         repl = [=[
     if LXEM.hudCompact(self.playerNum) then
         townVisible, upgradeVisible, questVisible = false, false, false
     end
     self.action:setVisible(buttonVisible)
+    self.optOutAction:setVisible(optOutVisible)
 ]=],
     },
     {
         id = "minimapa_del_jugador_a",
-        group = "hud",
         count = 1,
         find = [=[
             local playerData = getPlayerData and getPlayerData(0)
@@ -356,7 +255,6 @@ getPlayerScreenWidth(self.playerNum or 0), getPlayerScreenHeight(self.playerNum 
     },
     {
         id = "pista_de_mando",
-        group = "hud",
         count = 1,
         find = [=[
     -- Retain only the current wrapped text.]=],
@@ -366,7 +264,6 @@ getPlayerScreenWidth(self.playerNum or 0), getPlayerScreenHeight(self.playerNum 
     },
     {
         id = "ancho_compacto",
-        group = "hud",
         count = 1,
         find = [=[
 Layout.width(title,titleFont)+2*math.max(leftMargin,rightMargin))) or EXPANDED_WIDTH
@@ -378,7 +275,6 @@ Layout.width(title,titleFont)+2*math.max(leftMargin,rightMargin)))
     },
     {
         id = "viewport_del_jugador",
-        group = "hud",
         count = 1,
         find = [=[
     local width=Layout.viewport(0,preferred,1000)
@@ -389,7 +285,6 @@ Layout.width(title,titleFont)+2*math.max(leftMargin,rightMargin)))
     },
     {
         id = "reubicar_al_dividir",
-        group = "hud",
         count = 1,
         find = [=[
     self:stayOnSplitScreen(0)
@@ -420,9 +315,11 @@ function HUD:new(playerNum)
         group = "hud",
         count = 1,
         find = [=[
+    local screenHeight = getCore():getScreenHeight()
     local playerData = getPlayerData and getPlayerData(0)
 ]=],
         repl = [=[
+    local screenHeight = getCore():getScreenHeight()
     local playerData = getPlayerData and getPlayerData(playerNum)
 ]=],
     },
@@ -470,11 +367,13 @@ function HUD:new(playerNum)
         count = 1,
         find = [=[
 local function activeRaidText(data)
+    if data.lateRaidHordeEnabled == false then
 ]=],
         repl = [=[
 local function activeRaidText(data)
     local lxemTitle = LXEM.road.title(data)
     if lxemTitle then return lxemTitle end
+    if data.lateRaidHordeEnabled == false then
 ]=],
     },
 })

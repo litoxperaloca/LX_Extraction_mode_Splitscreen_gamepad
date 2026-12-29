@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/ControllerUI.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -156,15 +156,17 @@ function ControllerPanel:createChildren()
     },
     {
         id = "pvpve_sin_eleccion_de_pueblo",
-        group = "extras",
+        needs = "extras",
         count = 1,
         find = [=[
     if data.state == Config.STATE_HIDEOUT then
+        y = self:addAction(y, Localization.get("ContextMenu_ExtractionMode_ChooseDestination",
 ]=],
         repl = [=[
     if data.pvpveMode and data.state == Config.STATE_HIDEOUT then
         -- El destino y el listo se manejan desde Deploy (ver lxemExtras).
     elseif data.state == Config.STATE_HIDEOUT then
+        y = self:addAction(y, Localization.get("ContextMenu_ExtractionMode_ChooseDestination",
 ]=],
     },
     {
@@ -181,9 +183,11 @@ function ControllerPanel:createChildren()
         id = "centrar_con_alto_real",
         count = 1,
         find = [=[
+    self:addChild(self.closeButton)
     self:setHeight(y + 52)
 ]=],
         repl = [=[
+    self:addChild(self.closeButton)
     self:setHeight(y + 52)
     LXEM.recentre(self, self.playerNum)
 ]=],

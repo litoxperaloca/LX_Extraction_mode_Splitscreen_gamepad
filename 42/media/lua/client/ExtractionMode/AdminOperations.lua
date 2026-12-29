@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/AdminOperations.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -32,7 +32,7 @@ function Operations:close()
     },
     {
         id = "lista_mas_angosta",
-        group = "admin",
+        group = "columnas",
         count = 1,
         find = [=[
 ISScrollingListBox:new(16, 96, 290, self.height - 196)]=],
@@ -41,7 +41,7 @@ ISScrollingListBox:new(16, 96, math.min(290, math.floor(self.width * 0.42)), sel
     },
     {
         id = "detalle_al_lado",
-        group = "admin",
+        group = "columnas",
         count = 1,
         find = [=[
 ISScrollingListBox:new(318, 96, self.width - 334, self.height - 196)]=],
@@ -50,20 +50,20 @@ ISScrollingListBox:new(self.list.width + 28, 96, self.width - self.list.width - 
     },
     {
         id = "listas_con_mando",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     self:addChild(self.details)
-]=],
+    self.apply = ]=],
         repl = [=[
     self:addChild(self.details)
     LXEM.bindList(self, self.list)
     LXEM.bindList(self, self.details)
-]=],
+    self.apply = ]=],
     },
     {
         id = "boton_cerrar",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     self:button(16, self.height - 46, self.width - 32, "Close", function(panel) panel:close() end)

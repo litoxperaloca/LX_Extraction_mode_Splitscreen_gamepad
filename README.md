@@ -2,7 +2,7 @@
 
 ![LX Extraction Mode Split-Screen + Gamepad [B42]](42/poster.png)
 
-`Project Zomboid B42.21+` · `v1.1.1` · `CC0`
+`Project Zomboid B42.21+` · `v1.2.0` · `CC0`
 
 [English](#english) · [Español](#español) · [Русский](#русский)
 
@@ -22,9 +22,12 @@ Splitscreen / split screen / local couch co-op and gamepad support for the Extra
 - **A hideout on the map** — The hideout is now a real building, the construction depot in Fallas Lake. You walk or drive out of its door, travel by hand and come back by getting into the building. Go out for supplies whenever you want. Works in Free Roam and in normal raids, and you can switch between them without starting another save.
 - **The helicopter is the way out** — Whoever is aboard when it leaves wins, and the screen names who did not make it. If it is shot down, you go back to the hideout by hand. Nobody bitten gets on without 2 antibiotics.
 - **Staying behind and coming back** — Opt Out never worked in split-screen, and a player who extracted early or was rescued stayed locked in the hideout until the raid ended. Now they can stay, and they can rejoin.
+- **Where your partner is** — A line above each HUD says how far the other player is and in which direction ("P2: 120 m NE", with an arrow). It hides when you are together.
+- **Each save has its own rules** — The hideout on the map, the bandits, the helicopter and the raid mode follow the mod options, and each save can choose its own from the hideout: context menu → Extraction Mode → Rules of this save.
+- **A death no longer closes the destination** — The original locks the town where someone died for a while, and that also locked going out with no destination. The other player can now go back right away. The old behaviour is one of the rules.
 - **Fixes** — Quest item rewards go to whoever turned the quest in, player 2 no longer drops out of the raid when a save is loaded, fuel is refunded if the vehicle cannot be staged, typing a vehicle name is no longer erased, and the extraction music and helicopter keep playing for whoever is still in the raid.
-- **Lighter** — Panels, map overlays and rope markers no longer rebuild everything every frame, and quest kills no longer send two full states each.
-- **Nothing of Extraction Mode is redistributed** — Its files are read from your installed copy and patched in memory. If an update changes a snippet, that patch is skipped with a note in console.txt.
+- **Lighter** — With two players apart, twice as much map is loaded, and for every tile of it the original worked out again where the hideout is: that was the main source of stutter. It now checks once and moves on. Panels, map overlays and rope markers no longer rebuild everything every frame, and the search for a helicopter clearing is not repeated in full every second.
+- **Nothing of Extraction Mode is redistributed** — Its files are read from your installed copy and patched in memory. If an update changes a snippet, only that part goes back to the original, with a notice on screen and the detail in console.txt.
 
 ### Controls
 
@@ -32,7 +35,7 @@ X opens the context menu with an Extraction Mode section; D-pad right opens the 
 
 ### Options
 
-Main menu → Options → MODS. **Compact HUD with a gamepad** hides the HUD buttons a controller cannot press. **Rejoin a raid in progress**, the **context menu**, **bandits in every raid**, the **fight for the helicopter**, the **hideout on the map**, **winning by helicopter** and the **bite check** can each be turned off. **Raid mode** switches the save between normal raids and Free Roam.
+Main menu → Options → MODS. **Compact HUD with a gamepad** hides the HUD buttons a controller cannot press. **Rejoin a raid in progress**, the **context menu**, **bandits in every raid**, the **fight for the helicopter**, the **hideout on the map**, **winning by helicopter**, the **bite check** and **where your partner is** can each be turned off. **A death closes that destination** brings back the original lock. **Raid mode** switches between normal raids and Free Roam. The rules can also be chosen for a single save, from the hideout.
 
 ### Installing
 
@@ -58,9 +61,12 @@ Pantalla dividida (splitscreen, split screen, coop local de sillón) y mando par
 - **Un refugio en el mapa** — El refugio ahora es un edificio de verdad, el depósito de la constructora de Fallas Lake. Se sale por su puerta a pie o en auto, se viaja a mano y se vuelve entrando al edificio. Se puede salir a abastecer cuando quieras. Anda en Free Roam y en incursiones normales, y se cambia de uno a otro sin empezar otra partida.
 - **El helicóptero es la salida** — Quien está arriba cuando despega gana, y el cartel nombra a quien no lo logró. Si lo derriban, hay que volver al refugio a mano. Nadie mordido sube sin 2 antibióticos.
 - **Quedarse y volver** — El Opt Out nunca funcionó en pantalla dividida, y quien extraía antes o era rescatado quedaba encerrado en el refugio hasta que terminara la raid. Ahora puede quedarse y puede volver a entrar.
-- **Arreglos** — Los premios de misión van a quien la entrega, el jugador 2 ya no queda fuera de la raid al cargar la partida, se devuelve la nafta si el vehículo no se puede preparar ya no se borra el nombre que estás escribiendo, y la música y el helicóptero siguen sonando para quien todavía está en la raid.
-- **Más liviano** — Los paneles, las marcas del mapa y las de la soga ya no se rehacen en cada cuadro, y cada muerte de misión ya no envía dos estados completos.
-- **No se redistribuye nada de Extraction Mode** — Sus archivos se leen de tu copia instalada y se parchean en memoria. Si una actualización cambia un fragmento, ese parche se omite y se avisa en console.txt.
+- **Dónde está tu compañero** — Un renglón arriba de cada HUD dice a cuánto está el otro jugador y para qué lado ("J2: 120 m NE", con una flecha). Se oculta cuando están juntos.
+- **Cada partida con sus reglas** — El refugio en el mapa, los bandidos, el helicóptero y el modo de incursión siguen a las opciones del mod, y cada partida puede elegir las suyas desde el refugio: menú contextual → Extraction Mode → Reglas de esta partida.
+- **Una muerte ya no cierra el destino** — El original bloquea por un tiempo el pueblo donde murió alguien, y eso también bloqueaba salir sin destino. Ahora el otro jugador puede volver enseguida. Lo de antes quedó como una de las reglas.
+- **Arreglos** — Los premios de misión van a quien la entrega, el jugador 2 ya no queda fuera de la raid al cargar la partida, se devuelve la nafta si el vehículo no se puede preparar, ya no se borra el nombre que estás escribiendo, y la música y el helicóptero siguen sonando para quien todavía está en la raid.
+- **Más liviano** — Con los jugadores separados se carga el doble de mapa, y por cada casilla el original volvía a averiguar dónde está el refugio: de ahí salía la mayor parte de los tirones. Ahora mira una vez y sigue. Los paneles, las marcas del mapa y las de la soga ya no se rehacen en cada cuadro, y la búsqueda de un claro para el helicóptero no se repite entera cada segundo.
+- **No se redistribuye nada de Extraction Mode** — Sus archivos se leen de tu copia instalada y se parchean en memoria. Si una actualización cambia un fragmento, solo esa parte vuelve a ser la del original, con un aviso en pantalla y el detalle en console.txt.
 
 ### Controles
 
@@ -68,7 +74,7 @@ X abre el menú contextual con una sección Extraction Mode; cruceta derecha abr
 
 ### Opciones
 
-Menú principal → Opciones → MODS. **HUD compacto con mando** oculta los botones que un mando no puede apretar. **Volver a una raid en curso**, el **menú contextual**, los **bandidos en cada incursión**, la **pelea por el helicóptero**, el **refugio en el mapa**, **ganar con el helicóptero** y el **control de mordidas** se pueden apagar por separado. **Modo de incursión** cambia la partida entre incursiones normales y Free Roam.
+Menú principal → Opciones → MODS. **HUD compacto con mando** oculta los botones que un mando no puede apretar. **Volver a una raid en curso**, el **menú contextual**, los **bandidos en cada incursión**, la **pelea por el helicóptero**, el **refugio en el mapa**, **ganar con el helicóptero**, el **control de mordidas** y **dónde está tu compañero** se pueden apagar por separado. **Una muerte cierra ese destino** devuelve el bloqueo del original. **Modo de incursión** cambia entre incursiones normales y Free Roam. Las reglas también se pueden elegir para una sola partida, desde el refugio.
 
 ### Instalación
 
@@ -94,8 +100,11 @@ Los editores del mundo (lugares de raid, misiones, trueques y contactos) necesit
 - **Убежище на карте** — Склад стройфирмы в Фоллас-Лейк: выходите из его двери, добираетесь сами и возвращаетесь, войдя в здание. Работает в Free Roam и в обычных рейдах.
 - **Вертолёт - это победа** — Побеждает тот, кто улетел. Если вертолёт сбит, возвращайтесь в убежище сами. Укушенных без 2 антибиотиков не берут.
 - **Остаться и вернуться** — Отказ от рейда не работал на разделённом экране, а эвакуированный игрок был заперт в убежище до конца рейда. Теперь можно остаться и можно вернуться.
+- **Где напарник** — Строка над каждым HUD показывает расстояние и направление до второго игрока («И2: 120 м СВ» и стрелка).
+- **Свои правила в каждом сохранении** — Убежище на карте, бандиты, вертолёт и режим рейдов следуют настройкам мода, но в убежище можно выбрать правила только для этого сохранения.
+- **Смерть больше не закрывает место** — Второй игрок может вернуться туда сразу. Прежнее поведение осталось одним из правил.
 - **Исправления** — Награды получает тот, кто сдал задание; второй игрок не выпадает из рейда при загрузке; топливо возвращается, если машину не удалось подготовить.
-- **Легче** — Панели и метки больше не перестраиваются каждый кадр.
+- **Легче** — При загрузке карты оригинал для каждой клетки заново вычислял, где убежище: отсюда были рывки на разделённом экране. Теперь проверка одна. Панели и метки не перестраиваются каждый кадр.
 - **Файлы Extraction Mode не распространяются** — Они читаются из вашей копии и изменяются в памяти.
 
 ### Управление
@@ -104,7 +113,7 @@ X открывает контекстное меню с разделом Extract
 
 ### Настройки
 
-Главное меню → Настройки → MODS: компактный HUD, возвращение в рейд, контекстное меню, бандиты в каждом рейде, борьба за вертолёт, убежище на карте, победа на вертолёте, проверка укусов и режим рейдов.
+Главное меню → Настройки → MODS: компактный HUD, возвращение в рейд, контекстное меню, бандиты в каждом рейде, борьба за вертолёт, убежище на карте, победа на вертолёте, проверка укусов, закрытие места после смерти, стрелка к напарнику и режим рейдов.
 
 ### Установка
 

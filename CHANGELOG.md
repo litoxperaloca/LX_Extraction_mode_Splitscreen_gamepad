@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.2.0
+
+- Fixed: when a player died in a raid, the other one could not choose that destination, nor go out with no destination (it was treated as one more raid). Both stay open now, also in saves that already had the lock. "A death closes that destination" brings the original rule back.
+- Fixed: most of the split-screen stutter. For every map tile that loads, five files of the original worked out again whose hideout it was and where; with two players apart, twice as much map loads. The position is now compared once. The search for a helicopter clearing also waits between attempts instead of checking 9,400 tiles every second, and plain zombies skip the checks meant for bandits.
+- Rules per save: hideout on the map, bandits in every raid, fight for the helicopter, winning by helicopter, bite check, death lock and raid mode can be chosen for one save, from the hideout (context menu, Extraction Mode, Rules of this save). What is not chosen follows the mod options.
+- Where your partner is: a line above each HUD with the distance, the direction and an arrow ("P2: 120 m NE").
+- When going out for supplies or asking for a flare is refused, the player is told why.
+- If an update of Extraction Mode changes a line, only that part goes back to the original, instead of a whole window or HUD. The largest group of patches that had to fit together went from 46 to 9, and a notice on screen says it.
+- The garage, the helicopter sound and the extraction music no longer create objects on every tick.
+- The core was split into one file per topic, and the texts have a single source.
+
 ## v1.1.1
 
 - Fixed: on the victory screen, a single A press threw both players out to the main menu. It now starts on "Keep playing this save", leaving asks first (starting on No), and B goes back.

@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/GaragePanel.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -56,7 +56,8 @@ end
     },
     {
         id = "cerrar_suelta_el_foco",
-        group = "garage",
+        group = "registro",
+        needs = "garage",
         count = 1,
         find = [=[
     if ExtractionMode.GaragePanelInstance == self then ExtractionMode.GaragePanelInstance = nil end
@@ -68,7 +69,7 @@ end
     },
     {
         id = "alto_de_la_lista",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 self.vehicleList:setHeight(trailersEnabled and 330 or 445)]=],
@@ -77,7 +78,7 @@ self.vehicleList:setHeight(trailersEnabled and self.lxemL.vehicleH or self.lxemL
     },
     {
         id = "ancho_de_borrar",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 self.deleteButton:setWidth(trailersEnabled and 214 or 446)]=],
@@ -101,25 +102,30 @@ self.deleteButton:setWidth(trailersEnabled and self.lxemL.half or self.lxemL.rig
     },
     {
         id = "dialogo_en_su_mitad_a",
-        group = "garage",
-        count = 2,
+        count = 1,
         find = [=[
-nil, record.id)]=],
+self, Panel.onDeleteConfirmed, nil, record.id)]=],
         repl = [=[
-self.controlPlayerNum, record.id)]=],
+self, Panel.onDeleteConfirmed, self.controlPlayerNum, record.id)]=],
+    },
+    {
+        id = "dialogo_en_su_mitad_a2",
+        count = 1,
+        find = [=[
+self, Panel.onTrailerDeleteConfirmed, nil, record.id)]=],
+        repl = [=[
+self, Panel.onTrailerDeleteConfirmed, self.controlPlayerNum, record.id)]=],
     },
     {
         id = "dialogo_en_su_mitad_b",
-        group = "garage",
         count = 1,
         find = [=[
-nil, active.driverUsername)]=],
+self, Panel.onTransferConfirmed, nil, active.driverUsername)]=],
         repl = [=[
-self.controlPlayerNum, active.driverUsername)]=],
+self, Panel.onTransferConfirmed, self.controlPlayerNum, active.driverUsername)]=],
     },
     {
         id = "dialogo_en_su_mitad_c",
-        group = "garage",
         count = 1,
         find = [=[
         self, Panel.onEmergencyClearConfirmed)
@@ -130,8 +136,9 @@ self.controlPlayerNum, active.driverUsername)]=],
     },
     {
         id = "dialogo_no_bloquea_al_otro",
-        group = "garage",
-        count = 4,
+        group = "dialogos",
+        needs = "garage",
+        count = "*",
         find = [=[
     modal:setCapture(true)
 ]=],
@@ -141,8 +148,9 @@ self.controlPlayerNum, active.driverUsername)]=],
     },
     {
         id = "dialogo_con_mando",
-        group = "garage",
-        count = 4,
+        group = "dialogos",
+        needs = "garage",
+        count = "*",
         find = [=[
     ExtractionMode.UIVisibility.track(modal, self.controlPlayerNum, ISModalDialog.destroy)
 ]=],
@@ -167,124 +175,124 @@ function Panel:createChildren()
     },
     {
         id = "lista_vehiculos",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISScrollingListBox:new(16, 91, 286, 330)]=],
+self.vehicleList = ISScrollingListBox:new(16, 91, 286, 330)]=],
         repl = [=[
-ISScrollingListBox:new(16, 91, L.leftW, L.vehicleH)]=],
+self.vehicleList = ISScrollingListBox:new(16, 91, L.leftW, L.vehicleH)]=],
     },
     {
         id = "lista_remolques",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISScrollingListBox:new(16, 448, 286, 159)]=],
+self.trailerList = ISScrollingListBox:new(16, 448, 286, 159)]=],
         repl = [=[
-ISScrollingListBox:new(16, L.trailerY, L.leftW, L.trailerH)]=],
+self.trailerList = ISScrollingListBox:new(16, L.trailerY, L.leftW, L.trailerH)]=],
     },
     {
         id = "vista_previa",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISUI3DScene:new(318, 91, 446, 279)]=],
+self.vehicleScene = ISUI3DScene:new(318, 91, 446, 279)]=],
         repl = [=[
-ISUI3DScene:new(L.rightX, 91, L.rightW, L.sceneH)]=],
+self.vehicleScene = ISUI3DScene:new(L.rightX, 91, L.rightW, L.sceneH)]=],
     },
     {
         id = "campo_nombre",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISTextEntryBox:new("", 318, 408, 326, 30)]=],
+self.nameEntry = ISTextEntryBox:new("", 318, 408, 326, 30)]=],
         repl = [=[
-ISTextEntryBox:new("", L.rightX, L.infoY + 38, L.rightW - 120, 30)]=],
+self.nameEntry = ISTextEntryBox:new("", L.rightX, L.infoY + 38, L.rightW - 120, 30)]=],
     },
     {
         id = "guardar_nombre",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(652, 408, 112, 30,]=],
+self.saveNameButton = ISButton:new(652, 408, 112, 30,]=],
         repl = [=[
-ISButton:new(L.rightX + L.rightW - 112, L.infoY + 38, 112, 30,]=],
+self.saveNameButton = ISButton:new(L.rightX + L.rightW - 112, L.infoY + 38, 112, 30,]=],
     },
     {
         id = "boton_sacar",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(318, 494, 214, 34,]=],
+self.deployButton = ISButton:new(318, 494, 214, 34,]=],
         repl = [=[
-ISButton:new(L.rightX, L.row(1, 1), L.half, L.buttonH,]=],
+self.deployButton = ISButton:new(L.rightX, L.row(1, 1), L.half, L.buttonH,]=],
     },
     {
         id = "boton_guardar",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(540, 494, 224, 34,]=],
+self.storeButton = ISButton:new(540, 494, 224, 34,]=],
         repl = [=[
-ISButton:new(L.secondX, L.row(1, 2), L.secondW, L.buttonH,]=],
+self.storeButton = ISButton:new(L.secondX, L.row(1, 2), L.secondW, L.buttonH,]=],
     },
     {
         id = "boton_borrar",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(318, 534, 214, 34,]=],
+self.deleteButton = ISButton:new(318, 534, 214, 34,]=],
         repl = [=[
-ISButton:new(L.rightX, L.row(2, 3), L.half, L.buttonH,]=],
+self.deleteButton = ISButton:new(L.rightX, L.row(2, 3), L.half, L.buttonH,]=],
     },
     {
         id = "boton_remolque",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(540, 534, 224, 34,]=],
+self.trailerStoreButton = ISButton:new(540, 534, 224, 34,]=],
         repl = [=[
-ISButton:new(L.secondX, L.row(2, 4), L.secondW, L.buttonH,]=],
+self.trailerStoreButton = ISButton:new(L.secondX, L.row(2, 4), L.secondW, L.buttonH,]=],
     },
     {
         id = "boton_transferir",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(318, 574, 446, 34,]=],
+self.transferButton = ISButton:new(318, 574, 446, 34,]=],
         repl = [=[
-ISButton:new(L.rightX, L.row(3, 5), L.rightW, L.buttonH,]=],
+self.transferButton = ISButton:new(L.rightX, L.row(3, 5), L.rightW, L.buttonH,]=],
     },
     {
         id = "boton_emergencia",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(318, 614, 446, 34,]=],
+self.emergencyButton = ISButton:new(318, 614, 446, 34,]=],
         repl = [=[
-ISButton:new(L.rightX, L.row(4, 6), L.rightW, L.buttonH,]=],
+self.emergencyButton = ISButton:new(L.rightX, L.row(4, 6), L.rightW, L.buttonH,]=],
     },
     {
         id = "boton_elevadores",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(16, 632, 286, 24,]=],
+self.liftsButton = ISButton:new(16, 632, 286, 24,]=],
         repl = [=[
-ISButton:new(16, L.liftsY, L.leftW, 24,]=],
+self.liftsButton = ISButton:new(16, L.liftsY, L.leftW, 24,]=],
     },
     {
         id = "boton_cerrar",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-ISButton:new(16, 660, 748, 30,]=],
+self.closeButton = ISButton:new(16, 660, 748, 30,]=],
         repl = [=[
-ISButton:new(16, L.closeY, L.width - 32, 30,]=],
+self.closeButton = ISButton:new(16, L.closeY, L.width - 32, 30,]=],
     },
     {
         id = "listas_con_mando",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
     self:addChild(self.closeButton)
@@ -301,7 +309,7 @@ ISButton:new(16, L.closeY, L.width - 32, 30,]=],
     },
     {
         id = "refresco_limitado",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
     self:refreshList(false)
@@ -332,7 +340,7 @@ ISButton:new(16, L.closeY, L.width - 32, 30,]=],
     },
     {
         id = "dib_fondo",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 self:drawRect(318, 91, 446, 279, 1,]=],
@@ -340,35 +348,28 @@ self:drawRect(318, 91, 446, 279, 1,]=],
 self:drawRect(L.rightX, 91, L.rightW, L.sceneH, 1,]=],
     },
     {
-        id = "dib_escala_a",
-        group = "garage",
+        id = "dib_escala",
+        needs = "garage",
         count = 1,
         find = [=[
-math.min(426 / math.max]=],
+math.min(426 / math.max(1, texture:getWidth()),
+                259 / math.max(1, texture:getHeight()))]=],
         repl = [=[
-math.min((L.rightW - 20) / math.max]=],
-    },
-    {
-        id = "dib_escala_b",
-        group = "garage",
-        count = 1,
-        find = [=[
-                259 / math.max]=],
-        repl = [=[
-                (L.sceneH - 20) / math.max]=],
+math.min((L.rightW - 20) / math.max(1, texture:getWidth()),
+                (L.sceneH - 20) / math.max(1, texture:getHeight()))]=],
     },
     {
         id = "dib_textura",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-541 - width / 2, 230 - height / 2]=],
+self:drawTextureScaled(texture, 541 - width / 2, 230 - height / 2]=],
         repl = [=[
-L.sceneX - width / 2, L.sceneY - height / 2]=],
+self:drawTextureScaled(texture, L.sceneX - width / 2, L.sceneY - height / 2]=],
     },
     {
         id = "dib_sin_vista",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 "Vehicle preview unavailable"), 541, 214,]=],
@@ -377,34 +378,40 @@ L.sceneX - width / 2, L.sceneY - height / 2]=],
     },
     {
         id = "dib_sin_vehiculos",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
+"No vehicles saved"),
             541, 214, 0.85]=],
         repl = [=[
+"No vehicles saved"),
             L.sceneX, L.sceneY - 16, 0.85]=],
     },
     {
         id = "dib_remolques",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-            16, 428, 0.96]=],
+"SAVED TRAILERS"),
+            16, 428,]=],
         repl = [=[
-            16, L.trailerY - 20, 0.96]=],
+"SAVED TRAILERS"),
+            16, L.trailerY - 20,]=],
     },
     {
         id = "dib_remolque_activo",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
-                16, 612, 0.72]=],
+"Unknown"))),
+                16, 612,]=],
         repl = [=[
-                16, L.activeY, 0.72]=],
+"Unknown"))),
+                16, L.activeY,]=],
     },
     {
         id = "dib_sin_remolque",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 "ACTIVE TRAILER: None"), 16, 612,]=],
@@ -413,16 +420,16 @@ L.sceneX - width / 2, L.sceneY - height / 2]=],
     },
     {
         id = "dib_titulo",
-        group = "garage",
-        count = 2,
+        needs = "garage",
+        count = "*",
         find = [=[
-            318, 386,]=],
+            318, 386, 0.96, 0.72, 0.18,]=],
         repl = [=[
-            L.rightX, L.infoY + 16,]=],
+            L.rightX, L.infoY + 16, 0.96, 0.72, 0.18,]=],
     },
     {
         id = "dib_nombre_remolque",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 recordLabel(trailerRecord), 318, 410,]=],
@@ -431,16 +438,18 @@ recordLabel(trailerRecord), L.rightX, L.infoY + 40,]=],
     },
     {
         id = "dib_modelo",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
+modelLabel(record)),
         318, 448,]=],
         repl = [=[
+modelLabel(record)),
         L.rightX, L.infoY + 78,]=],
     },
     {
         id = "dib_bateria_remolque",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 self:drawText(batteryText, 318, 469,]=],
@@ -449,7 +458,7 @@ self:drawText(batteryText, L.rightX, L.infoY + 99,]=],
     },
     {
         id = "dib_combustible",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 self:drawText(fuelText, 318, 469,]=],
@@ -458,7 +467,7 @@ self:drawText(fuelText, L.rightX, L.infoY + 99,]=],
     },
     {
         id = "dib_bateria",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
 self:drawText(batteryText, 530, 448,]=],
@@ -467,16 +476,18 @@ self:drawText(batteryText, L.infoX, L.infoY + 78,]=],
     },
     {
         id = "dib_motor",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
+tonumber(record.engineCondition) or 0))),
         530, 469,]=],
         repl = [=[
+tonumber(record.engineCondition) or 0))),
         L.infoX, L.infoY + 99,]=],
     },
     {
         id = "recortar_subtitulo",
-        group = "garage",
+        needs = "garage",
         count = 1,
         find = [=[
     self:drawTextCentre(Localization.get("IGUI_ExtractionMode_GarageSubtitle",
@@ -512,7 +523,8 @@ function Panel:new(playerNum)
     },
     {
         id = "uno_por_jugador",
-        group = "garage",
+        group = "registro",
+        needs = "garage",
         count = 1,
         find = [=[
     if ExtractionMode.GaragePanelInstance then ExtractionMode.GaragePanelInstance:close() end
@@ -529,7 +541,8 @@ function Panel:new(playerNum)
     },
     {
         id = "uno_por_jugador_alta",
-        group = "garage",
+        group = "registro",
+        needs = "garage",
         count = 1,
         find = [=[
     ExtractionMode.GaragePanelInstance = panel

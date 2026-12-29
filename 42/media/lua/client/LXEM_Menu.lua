@@ -453,6 +453,30 @@ local function addRaid(menu, n, data)
 end
 
 -- =====================================================================
+-- Reglas de esta partida
+-- =====================================================================
+
+-- Con tilde lo que vale ahora. Tocar una la fija para esta partida, aunque despues cambien las opciones.
+local function fillRules(menu)
+    for _, rule in ipairs(LXEM.RULES) do
+        local name, key, fallback = rule[1], rule[2], rule[3]
+        local value = LXEM.rule(name) == true
+        local option = action(menu, T(key, fallback), function() LXEM.setRule(name, not value) end, true,
+            getTextOrNull(key .. "_tip"))
+        menu:setOptionChecked(option, value)
+    end
+    local mode = tonumber(LXEM.rule("raidMode")) or 1
+    lazy(menu, T("UI_LXEM_menu_rules_mode", "Raid mode: %1", T(LXEM.RAID_MODES[mode][1], LXEM.RAID_MODES[mode][2])), function(sub)
+        for index, entry in ipairs(LXEM.RAID_MODES) do
+            local option = action(sub, T(entry[1], entry[2]), function() LXEM.setRule("raidMode", index) end)
+            sub:setOptionChecked(option, index == mode)
+        end
+    end)
+    action(menu, T("UI_LXEM_menu_rules_reset", "Follow the mod options again"), LXEM.resetRules, LXEM.ruleIsOwn(),
+        T("UI_LXEM_menu_rules_reset_tip", "Forgets what was chosen for this save. The mod options apply again."))
+end
+
+-- =====================================================================
 -- Menu principal
 -- =====================================================================
 
@@ -494,7 +518,7 @@ function M.fill(menu, n)
         lazy(menu, L("ContextMenu_ExtractionMode_ChooseDestination", "Choose Raid Destination..."),
             function(sub) fillTowns(sub, n, data) end)
         addReady(menu, n, data)
-        if LXEM.road.wanted() then
+        if LXEM.road.supplyOpen() then
             action(menu, config.isFreeRoam() and T("UI_LXEM_menu_roam", "Go out and explore (no destination)")
                 or T("UI_LXEM_menu_supply", "Go out for supplies (no raid)"), function() send(n, "LXEMSupply") end)
         end
@@ -513,6 +537,9 @@ function M.fill(menu, n)
         if data.garageDoorUnlocked == true or #(data.garageVehicles or {}) > 0 then
             lazy(menu, T("UI_LXEM_menu_garage", "Garage"), function(sub) fillGarage(sub, n, data) end)
         end
+    end
+    if data.state == config.STATE_HIDEOUT and LXEM.offline() then
+        lazy(menu, T("UI_LXEM_menu_rules", "Rules of this save"), fillRules)
     end
     lazy(menu, T("UI_LXEM_menu_view", "Windows and HUD"), function(sub)
         action(sub, LXEM.hudMinimized[n] and T("UI_LXEM_hud_expand", "Show raid information")

@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/GarageControls.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -32,12 +32,13 @@ return LXEM.Load("media/lua/client/ExtractionMode/GarageControls.lua", {
     end
 ]=],
         repl = [=[
-    LXEM.eachPanel("garage", function(panel)
-        if panel.requiresControlTile ~= false
+    for lxemNum = 0, 3 do
+        local panel = LXEM.panel("garage", lxemNum)
+        if panel ~= nil and panel.requiresControlTile ~= false
             and not playerCanUseControls(LXEM.player(panel.controlPlayerNum)) then
             panel:close()
         end
-    end)
+    end
 ]=],
     },
     {
@@ -49,7 +50,20 @@ return LXEM.Load("media/lua/client/ExtractionMode/GarageControls.lua", {
     end
 ]=],
         repl = [=[
-    LXEM.eachPanel("garage", function(panel) panel:close() end)
+    LXEM.closePanels("garage")
+]=],
+    },
+    {
+        id = "lejos_del_garage",
+        count = 1,
+        find = [=[
+local function playerOnControlTile(player)
+    local point = controlPoint(player)
+]=],
+        repl = [=[
+local function playerOnControlTile(player)
+    if player ~= nil and not LXEM.nearHideout(player:getX(), player:getY()) then return false end
+    local point = controlPoint(player)
 ]=],
     },
 })
