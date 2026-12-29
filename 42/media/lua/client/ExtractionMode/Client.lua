@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/Client.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -29,21 +29,9 @@ function Client.showMessage(message, isError, player)
 ]=],
     },
     {
-        id = "servicios_al_panel_correcto",
-        count = 1,
-        find = [=[
-        local panel = ExtractionMode.QuestPanelInstance
-        if panel and (not targetPlayer or panel.playerNum == targetPlayer:getPlayerNum()) then
-]=],
-        repl = [=[
-        local panel = LXEM.panel("quest", targetPlayer)
-        if panel then
-]=],
-    },
-    {
         id = "admin_por_jugador",
         group = "admin",
-        count = 2,
+        count = "*",
         find = [=[
         local panel = ExtractionMode.AdminPanelInstance
 ]=],
@@ -81,9 +69,11 @@ function Client.showMessage(message, isError, player)
         id = "musica_sigue_para_el_otro",
         count = 1,
         find = [=[
+        if extractionMusicShouldContinue then Client.updateExtractionMusic(player)
         else stopExtractionMusicOverride() end
 ]=],
         repl = [=[
+        if extractionMusicShouldContinue then Client.updateExtractionMusic(player)
         else
             extractionMusicOverride.player = LXEM.musicHeir(player)
             if extractionMusicOverride.player == nil then stopExtractionMusicOverride() end
@@ -116,15 +106,29 @@ extractionMusicVolumeFactor(percent)
         context:addOption(]=],
     },
     {
-        id = "servicios_para_el_menu",
+        id = "servicios_a_quien_los_pidio",
         count = 1,
         find = [=[
     if command == "BarterServices" then
+        local panel = ExtractionMode.QuestPanelInstance
+        if panel and (not targetPlayer or panel.playerNum == targetPlayer:getPlayerNum()) then
 ]=],
         repl = [=[
     if command == "BarterServices" then
         LXEM.serviceOptions = LXEM.serviceOptions or {}
         LXEM.serviceOptions[LXEM.num(targetPlayer)] = args.options or {}
+        local panel = LXEM.panel("quest", targetPlayer)
+        if panel then
+]=],
+    },
+    {
+        id = "casillas_solo_del_refugio",
+        count = 1,
+        find = [=[
+if Events.LoadGridsquare then Events.LoadGridsquare.Add(Client.onLoadHideoutPowerSquare) end
+]=],
+        repl = [=[
+if Events.LoadGridsquare then LXEM.onHideoutSquare(Client.onLoadHideoutPowerSquare) end
 ]=],
     },
 })

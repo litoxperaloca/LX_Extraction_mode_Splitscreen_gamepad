@@ -41,11 +41,13 @@ local function usesBandits()
 end
 
 function W.raidBandits()
-    return LXEM.options.raidBandits ~= false and LXEM.offline() and usesBandits()
+    return LXEM.rule("raidBandits") ~= false and LXEM.offline() and usesBandits()
+        and LXEM.patched("BanditsIntegration", "grupo_asegurado")
 end
 
 function W.fights()
-    return LXEM.options.banditsHeli ~= false and LXEM.offline() and usesBandits()
+    return LXEM.rule("banditsHeli") ~= false and LXEM.offline() and usesBandits()
+        and LXEM.patched("Authority", "helicoptero_derribado") and LXEM.patched("BanditMetaEvents", "respuesta_al_pedido")
 end
 
 -- Memoria de la incursion en curso. No se guarda: al recargar una partida el helicoptero vuelve a

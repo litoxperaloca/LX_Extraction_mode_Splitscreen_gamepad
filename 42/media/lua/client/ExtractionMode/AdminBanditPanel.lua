@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/AdminBanditPanel.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -32,7 +32,7 @@ local Panel=ISPanelJoypad:derive("ExtractionModeAdminBandits")
     },
     {
         id = "boton_cerrar",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     button(self,16,self.height-42,self.width-32,"CLOSE",self,Panel.close)
@@ -43,7 +43,6 @@ local Panel=ISPanelJoypad:derive("ExtractionModeAdminBandits")
     },
     {
         id = "no_refrescar_con_lista_abierta",
-        group = "admin",
         count = 1,
         find = [=[
     self.data=snapshot.bandits
@@ -55,7 +54,7 @@ local Panel=ISPanelJoypad:derive("ExtractionModeAdminBandits")
     },
     {
         id = "seguir_el_foco",
-        group = "admin",
+        needs = "admin",
         count = 1,
         find = [=[
     ISPanel.prerender(self)

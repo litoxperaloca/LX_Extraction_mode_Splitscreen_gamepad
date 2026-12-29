@@ -18,7 +18,7 @@ local E = LXEM.escape
 E.ANTIBIOTICS = 2
 
 function E.on()
-    return LXEM.options.heliWins ~= false and LXEM.offline()
+    return LXEM.rule("heliWins") ~= false and LXEM.offline() and LXEM.patched("Authority", "escape_espera_arriba")
 end
 
 -- =====================================================================
@@ -34,7 +34,7 @@ end
 
 -- true si el piloto no lo deja subir.
 function E.refused(player)
-    if LXEM.options.biteCheck == false or not LXEM.offline() or player == nil then return false end
+    if LXEM.rule("biteCheck") == false or not LXEM.offline() or player == nil then return false end
     if (tonumber(player:getBodyDamage():getNumPartsBitten()) or 0) <= 0 then return false end
     return E.antibiotics(player) < E.ANTIBIOTICS
 end

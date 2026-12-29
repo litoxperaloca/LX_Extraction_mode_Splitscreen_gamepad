@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/shared/ExtractionMode/Authority.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -35,11 +35,13 @@ return LXEM.Load("media/lua/shared/ExtractionMode/Authority.lua", {
         count = 1,
         find = [=[
             if belongsToCouch then
+                local localUsername = Util.username(localPlayer)
 ]=],
         repl = [=[
             -- El listo de uno vale para los dos, salvo para quien decidio quedarse.
             if belongsToCouch and (localPlayer == player
                 or data.optedOut[Util.username(localPlayer)] ~= true) then
+                local localUsername = Util.username(localPlayer)
 ]=],
     },
     {
@@ -47,16 +49,17 @@ return LXEM.Load("media/lua/shared/ExtractionMode/Authority.lua", {
         group = "volver",
         count = 1,
         find = [=[
+        raidId = data.raidId,
         selfReady = data.ready[username] == true,
 ]=],
         repl = [=[
+        raidId = data.raidId,
         selfReady = data.ready[username] == true,
         lxemCanRejoin = LXEM.rejoinOpen(data, username, player, RaidRuntime, Threats),
 ]=],
     },
     {
         id = "helicoptero_estado",
-        group = "helicoptero",
         count = 1,
         find = [=[
         activeExtraction = data.activeExtraction,
@@ -86,9 +89,11 @@ return LXEM.Load("media/lua/shared/ExtractionMode/Authority.lua", {
         count = 1,
         find = [=[
 local function endBoarding()
+    local data = getStore()
 ]=],
         repl = [=[
 local function endBoarding(lxemDown)
+    local data = getStore()
 ]=],
     },
     {
@@ -108,7 +113,7 @@ local function endBoarding(lxemDown)
         count = 1,
         find = [=[
     if command == "FireFlare" then
-]=],
+        Util.log("Flare request from]=],
         repl = [=[
     if command == "LXEMRequestFlare" then
         LXEM.requestFlare(data, player, username, RaidFlares, RaidRuntime)
@@ -116,7 +121,7 @@ local function endBoarding(lxemDown)
     end
 
     if command == "FireFlare" then
-]=],
+        Util.log("Flare request from]=],
     },
     {
         id = "volver_comando",
@@ -271,7 +276,7 @@ local function endBoarding(lxemDown)
     },
     {
         id = "camino_rutas",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
     else data.vehicleHordePenaltyHours = usingVehicle == true and ZombRand(120, 181) / 60 or 0 end
@@ -283,7 +288,8 @@ local function endBoarding(lxemDown)
     },
     {
         id = "camino_nafta_ida",
-        group = "camino",
+        group = "nafta",
+        needs = "camino",
         count = 1,
         find = [=[
     if capacity > 0 then required = math.min(required, capacity) end
@@ -296,7 +302,8 @@ local function endBoarding(lxemDown)
     },
     {
         id = "camino_nafta_vuelta",
-        group = "camino",
+        group = "nafta",
+        needs = "camino",
         count = 1,
         find = [=[
             freeRoamVehicle and options.fuelRequired or storedFuelCost)
@@ -307,18 +314,22 @@ local function endBoarding(lxemDown)
     },
     {
         id = "camino_refresco_al_llegar",
-        group = "camino",
+        group = "llegada",
+        needs = "camino",
         count = 1,
         find = [=[
     ExtractionMode.LocationRefresh.started(data)
+    if ExtractionMode.RaidJournal then
 ]=],
         repl = [=[
     if not LXEM.road.travelling(data) then ExtractionMode.LocationRefresh.started(data) end
+    if ExtractionMode.RaidJournal then
 ]=],
     },
     {
         id = "camino_aviso_al_llegar",
-        group = "camino",
+        group = "llegada",
+        needs = "camino",
         count = 1,
         find = [=[
     local townName = tostring((Config.town(data.selectedTownKey) or {}).name or "the selected town")
@@ -337,7 +348,8 @@ function RaidRuntime.lxemAnnounceRaid(data)
     },
     {
         id = "camino_horda_al_llegar",
-        group = "camino",
+        group = "llegada",
+        needs = "camino",
         count = 1,
         find = [=[
     data.raidStartMs = sharedRaid and sharedRaid.raidStartMs or Util.timerNowMs()
@@ -349,7 +361,8 @@ function RaidRuntime.lxemAnnounceRaid(data)
     },
     {
         id = "camino_sin_horda",
-        group = "camino",
+        group = "llegada",
+        needs = "camino",
         count = 1,
         find = [=[
 function RaidRuntime.processRaidThreats(data)
@@ -426,7 +439,7 @@ function RaidRuntime.processRaidThreats(data)
     },
     {
         id = "camino_aviso_puerta",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
                 local payload = messagePayload("IGUI_ExtractionMode_LeavingRaidOnFoot",
@@ -438,7 +451,7 @@ function RaidRuntime.processRaidThreats(data)
     },
     {
         id = "camino_aviso_adentro",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
                     or "IGUI_ExtractionMode_Message_PlayerEscapedBoundary",
@@ -449,7 +462,7 @@ function RaidRuntime.processRaidThreats(data)
     },
     {
         id = "camino_ingreso_tardio",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
 function RaidRuntime.chooseLateJoinInsertion(data, vehicleInsertion)
@@ -462,7 +475,7 @@ function RaidRuntime.chooseLateJoinInsertion(data, vehicleInsertion)
     },
     {
         id = "camino_estado",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
         raidBounds = Config.activeRaidBounds(data),
@@ -475,25 +488,27 @@ function RaidRuntime.chooseLateJoinInsertion(data, vehicleInsertion)
     },
     {
         id = "camino_zonas",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
+        raidSpawn = activeRaidSpawn(data),
         extractionSites = activeExtractionSites(data),
 ]=],
         repl = [=[
+        raidSpawn = activeRaidSpawn(data),
         extractionSites = LXEM.road.shownSites(data, activeExtractionSites(data)),
 ]=],
     },
     {
         id = "camino_muerte_en_viaje",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
         or Config.town(data.selectedTownKey) == nil then return false end
     local changed = Logistics.recordRaidDeath(data, data.selectedTownKey)
 ]=],
         repl = [=[
-        or LXEM.road.travelling(data)
+        or LXEM.road.travelling(data) or LXEM.staysOpen(data.selectedTownKey)
         or Config.town(data.selectedTownKey) == nil then return false end
     local changed = Logistics.recordRaidDeath(data, data.selectedTownKey)
 ]=],
@@ -516,7 +531,7 @@ function RaidRuntime.chooseLateJoinInsertion(data, vehicleInsertion)
     },
     {
         id = "abastecer_comando",
-        group = "camino",
+        needs = "camino",
         count = 1,
         find = [=[
     if command == "SetReady" then
@@ -532,7 +547,6 @@ function RaidRuntime.chooseLateJoinInsertion(data, vehicleInsertion)
     },
     {
         id = "sin_helicoptero",
-        group = "camino",
         count = 1,
         find = [=[
         if data.campaignHandoff ~= nil then
@@ -608,7 +622,6 @@ end
     },
     {
         id = "escape_mordidos",
-        group = "escape",
         count = 1,
         find = [=[
         if data.boardingPending[username] or data.groundExtractionPending[username]

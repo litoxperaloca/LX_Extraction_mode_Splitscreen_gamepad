@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/TownPicker.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -115,9 +115,11 @@ return LXEM.Load("media/lua/client/ExtractionMode/TownPicker.lua", {
         count = 1,
         find = [=[
     ExtractionMode.TownPickerInstance = picker
+    ExtractionMode.UIVisibility.track(picker, playerNum)
 ]=],
         repl = [=[
     LXEM.setPanel("town", playerNum, picker)
+    ExtractionMode.UIVisibility.track(picker, playerNum)
 ]=],
     },
     {
@@ -125,9 +127,11 @@ return LXEM.Load("media/lua/client/ExtractionMode/TownPicker.lua", {
         group = "porjugador",
         count = 1,
         find = [=[
+function ExtractionMode.toggleTownPicker(playerNum)
     local picker = ExtractionMode.TownPickerInstance
 ]=],
         repl = [=[
+function ExtractionMode.toggleTownPicker(playerNum)
     local picker = LXEM.panel("town", playerNum)
 ]=],
     },

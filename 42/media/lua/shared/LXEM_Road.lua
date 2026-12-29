@@ -62,14 +62,15 @@ end
 
 -- Vale para la proxima salida; la salida en curso recuerda con que regla empezo.
 function R.wanted()
-    if LXEM.options.mapHideout == false or not LXEM.offline() then return false end
+    if LXEM.rule("mapHideout") == false or not LXEM.offline() or not LXEM.patched("Authority", "camino_salida")
+        or not LXEM.patched("Config", "viajando_todo_el_mapa_vale") then return false end
     local hideouts = ExtractionMode.Hideouts
     return not (hideouts and hideouts.isShared and not hideouts.isShared())
 end
 
--- Modo de incursion: el de la partida, o el que se elija en las opciones para no tener que empezar otra.
+-- Modo de incursion: el de la partida, o el que se elija en las reglas para no tener que empezar otra.
 function R.raidMode(saved)
-    local chosen = tonumber(LXEM.options.raidMode) or 1
+    local chosen = tonumber(LXEM.rule("raidMode")) or 1
     if chosen == 1 or not LXEM.offline() then return saved end
     return chosen - 1
 end
@@ -96,6 +97,12 @@ end
 -- Salir sin destino
 -- =====================================================================
 
+-- Se puede salir sin elegir pueblo?
+function R.supplyOpen()
+    return R.wanted() and LXEM.patched("Authority", "abastecer_comando") and LXEM.patched("Config", "destino_abastecer")
+        and LXEM.patched("Logistics", "abastecer_siempre_disponible")
+end
+
 -- El circuito del original necesita un pueblo elegido. Este usa los puntos de Fallas Lake pero con
 -- clave propia: no gasta el destino, no cuenta para misiones ni para el refresco de botin.
 function R.supplyTown()
@@ -115,8 +122,23 @@ function R.townAvailable(key)
     return key == R.SUPPLY and R.wanted()
 end
 
+-- El menu no ofrece salir cuando no se puede, pero entre que se abre y se elige cambian las cosas (el
+-- otro jugador salio, se apago la regla): siempre se dice por que no.
 function R.startSupply(data, player, username, runtime)
-    if not R.wanted() or data.state ~= config().STATE_HIDEOUT then return false end
+    if not R.wanted() then
+        runtime.deliverLocalized(player, "Error", "UI_LXEM_err_supply_off",
+            "The hideout on the map is off in this save.")
+        return false
+    elseif data.state == config().STATE_COUNTDOWN then
+        runtime.deliverLocalized(player, "Error", "IGUI_ExtractionMode_Error_DestinationLocked",
+            "The destination cannot be changed after deployment begins.")
+        return false
+    elseif data.state ~= config().STATE_HIDEOUT then
+        runtime.deliverLocalized(player, "Error", "UI_LXEM_err_supply_out",
+            "Someone is already out. Wait until they come back.")
+        return false
+    end
+    -- De aca en mas los rechazos los avisa el original (fuera del refugio, camino cortado, auto sin chofer...).
     runtime.handleSelectTownCommand(data, player, username, { townKey = R.SUPPLY })
     if data.selectedTownKey ~= R.SUPPLY then return false end
     runtime.handleSetReadyCommand(data, player, username, { ready = true })
@@ -245,6 +267,7 @@ function R.tick(data, online)
     if road.arrived == true or not reached then return false end
     road.arrived = true
     local runtime = ExtractionMode.RaidRuntime
+    if runtime.lxemAnnounceRaid == nil then return true end -- sin esos parches la incursion ya empezo al salir
     ExtractionMode.LocationRefresh.started(data)
     runtime.initializeRaidThreatSchedule(data)
     runtime.lxemAnnounceRaid(data)

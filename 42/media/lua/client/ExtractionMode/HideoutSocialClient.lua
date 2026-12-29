@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/HideoutSocialClient.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -36,19 +36,19 @@ local Window = ISPanelJoypad:derive("ExtractionModeHideoutWindow")
     },
     {
         id = "lista_con_mando",
-        group = "mando",
+        needs = "mando",
         count = 1,
         find = [=[
     self:addChild(self.list)
-]=],
+    self.primary = ]=],
         repl = [=[
     self:addChild(self.list)
     LXEM.bindList(self, self.list)
-]=],
+    self.primary = ]=],
     },
     {
         id = "boton_cerrar",
-        group = "mando",
+        needs = "mando",
         count = 1,
         find = [=[
     self:button(self.width - 116, self.height - 46, 100, "Close"]=],

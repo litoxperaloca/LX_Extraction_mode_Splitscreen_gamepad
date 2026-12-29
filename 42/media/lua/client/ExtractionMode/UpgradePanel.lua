@@ -1,14 +1,13 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/UpgradePanel.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
 return LXEM.Load("media/lua/client/ExtractionMode/UpgradePanel.lua", {
     {
         id = "estado_del_generador",
-        group = "porjugador",
         count = 1,
         find = [=[
 self.owner:renderGenerator(clientState(),self)]=],
@@ -17,12 +16,11 @@ self.owner:renderGenerator(clientState(self.owner.playerNum),self)]=],
     },
     {
         id = "estado_del_dueno",
-        group = "porjugador",
-        count = 4,
+        count = "*",
         find = [=[
 clientState()]=],
         repl = [=[
-clientState(self.playerNum)]=],
+clientState(self and self.playerNum)]=],
     },
     {
         id = "sin_singleton",
@@ -55,9 +53,11 @@ clientState(self.playerNum)]=],
         group = "porjugador",
         count = 1,
         find = [=[
+        panel:removeFromUIManager()
         ExtractionMode.UpgradePanelInstance = nil
 ]=],
         repl = [=[
+        panel:removeFromUIManager()
         LXEM.setPanel("upgrade", playerNum, nil)
 ]=],
     },
@@ -66,9 +66,11 @@ clientState(self.playerNum)]=],
         group = "porjugador",
         count = 1,
         find = [=[
+        panel:setAlwaysOnTop(true)
         ExtractionMode.UpgradePanelInstance = panel
 ]=],
         repl = [=[
+        panel:setAlwaysOnTop(true)
         LXEM.setPanel("upgrade", playerNum, panel)
         LXEM.viewportChanged(panel, playerNum)
 ]=],

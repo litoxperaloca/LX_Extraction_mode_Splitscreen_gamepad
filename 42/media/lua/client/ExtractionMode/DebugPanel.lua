@@ -1,7 +1,7 @@
 -- LX_Extraction_mode_Splitscreen_gamepad: lee el ORIGINAL de Extraction Mode instalado
 -- (media/lua/client/ExtractionMode/DebugPanel.lua),
 -- le aplica estos parches en memoria y lo ejecuta. Si el original cambia y un parche no
--- encaja, se omite y se avisa en console.txt con el prefijo [LXEM].
+-- encaja, se omite y se avisa en pantalla y en console.txt.
 -- Generado por gen_extraction_split.py: no editar a mano.
 require "LXEM_Core"
 
@@ -24,9 +24,11 @@ local Panel = ISPanelJoypad:derive("ExtractionModeDebugPanel")
         group = "debug",
         count = 1,
         find = [=[
+local function state()
     return ExtractionMode.ClientState or {}
 ]=],
         repl = [=[
+local function state()
     return LXEM.state(LXEM.debugNum)
 ]=],
     },
@@ -58,164 +60,21 @@ local Panel = ISPanelJoypad:derive("ExtractionModeDebugPanel")
 ]=],
     },
     {
-        id = "contexto_onExtractionHorde",
+        id = "de_quien_es_cada_metodo",
         group = "debug",
         count = 1,
         find = [=[
-function Panel:onExtractionHorde()
+ExtractionMode.DebugPanel = Panel
+return Panel
 ]=],
         repl = [=[
-function Panel:onExtractionHorde()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onLateHorde",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onLateHorde()
-]=],
-        repl = [=[
-function Panel:onLateHorde()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onExtractionHere",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onExtractionHere()
-]=],
-        repl = [=[
-function Panel:onExtractionHere()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onExtractAllPlayers",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onExtractAllPlayers()
-]=],
-        repl = [=[
-function Panel:onExtractAllPlayers()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onResetFinalQuest",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onResetFinalQuest()
-]=],
-        repl = [=[
-function Panel:onResetFinalQuest()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onRefreshTownChoices",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onRefreshTownChoices()
-]=],
-        repl = [=[
-function Panel:onRefreshTownChoices()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onDeactivateScans",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onDeactivateScans()
-]=],
-        repl = [=[
-function Panel:onDeactivateScans()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onPerformanceTimings",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onPerformanceTimings()
-]=],
-        repl = [=[
-function Panel:onPerformanceTimings()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onGarage",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onGarage()
-]=],
-        repl = [=[
-function Panel:onGarage()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onBanditRaid",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onBanditRaid()
-]=],
-        repl = [=[
-function Panel:onBanditRaid()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_onBanditMetaEvent",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:onBanditMetaEvent()
-]=],
-        repl = [=[
-function Panel:onBanditMetaEvent()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_prerender",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:prerender()
-]=],
-        repl = [=[
-function Panel:prerender()
-    LXEM.debugNum = self.lxemNum
-]=],
-    },
-    {
-        id = "contexto_render",
-        group = "debug",
-        count = 1,
-        find = [=[
-function Panel:render()
-]=],
-        repl = [=[
-function Panel:render()
-    LXEM.debugNum = self.lxemNum
+LXEM.own(Panel, "debugNum")
+ExtractionMode.DebugPanel = Panel
+return Panel
 ]=],
     },
     {
         id = "garage_del_jugador",
-        group = "debug",
         count = 1,
         find = [=[
 ExtractionMode.openGaragePanel(nil, true)]=],
@@ -224,7 +83,7 @@ ExtractionMode.openGaragePanel(localPlayer(), true)]=],
     },
     {
         id = "lista_con_mando",
-        group = "debug",
+        needs = "debug",
         count = 1,
         find = [=[
     self:addChild(self.clanList)

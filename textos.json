@@ -1,0 +1,582 @@
+{
+  "UI_LXEM_name": {
+    "EN": "LX Extraction Mode Split-Screen",
+    "ES": "LX Extraction Mode pantalla dividida",
+    "RU": "LX Extraction Mode: разделённый экран"
+  },
+  "UI_LXEM_desc": {
+    "EN": "Split-screen and controller support for Extraction Mode: every player gets their own HUD, windows and markers, and everything can be done with a gamepad.",
+    "ES": "Pantalla dividida y mando para Extraction Mode: cada jugador tiene su propio HUD, sus ventanas y sus marcas, y todo se puede hacer con el mando.",
+    "RU": "Разделённый экран и геймпад для Extraction Mode: у каждого игрока свой HUD, свои окна и метки, и всё можно делать с геймпада."
+  },
+  "UI_LXEM_compact": {
+    "EN": "Compact HUD with a gamepad",
+    "ES": "HUD compacto con mando",
+    "RU": "Компактный HUD с геймпадом"
+  },
+  "UI_LXEM_compact_tip": {
+    "EN": "A player using a gamepad cannot press the HUD buttons, so they are hidden and the HUD takes less room. Everything is in the context menu (X) and in the D-pad right menu. Off = full HUD for everyone.",
+    "ES": "Quien juega con mando no puede apretar los botones del HUD: se ocultan y el HUD ocupa menos. Todo está en el menú contextual (X) y en el de cruceta derecha. Apagado = HUD completo para todos.",
+    "RU": "Игрок с геймпадом не может нажимать кнопки HUD, поэтому они скрыты, а HUD занимает меньше места. Всё доступно в контекстном меню (X) и в меню по крестовине вправо. Выкл. = полный HUD для всех."
+  },
+  "UI_LXEM_rejoin": {
+    "EN": "Rejoin a raid in progress",
+    "ES": "Volver a una raid en curso",
+    "RU": "Возвращение в текущий рейд"
+  },
+  "UI_LXEM_rejoin_tip": {
+    "EN": "In split-screen, a player who extracted early, was rescued or joined late can go back to the raid the other player is still in. The original keeps them locked in the hideout until it ends. Off = original behaviour.",
+    "ES": "En pantalla dividida, quien extrajo antes, fue rescatado o entró tarde puede volver a la raid en la que sigue el otro jugador. El original lo deja encerrado en el refugio hasta que termine. Apagado = comportamiento original.",
+    "RU": "На разделённом экране игрок, который эвакуировался раньше, был спасён или вошёл позже, может вернуться в рейд, где ещё находится второй игрок. В оригинале он заперт в убежище до конца рейда. Выкл. = как в оригинале."
+  },
+  "UI_LXEM_hud_hint": {
+    "EN": "X OR D-PAD RIGHT: EXTRACTION MODE MENU",
+    "ES": "X O CRUCETA DERECHA: MENÚ EXTRACTION MODE",
+    "RU": "X ИЛИ КРЕСТОВИНА ВПРАВО: МЕНЮ EXTRACTION MODE"
+  },
+  "UI_LXEM_hud_expand": {
+    "EN": "Show raid information",
+    "ES": "Mostrar información de la raid",
+    "RU": "Показать сведения о рейде"
+  },
+  "UI_LXEM_hud_collapse": {
+    "EN": "Hide raid information",
+    "ES": "Ocultar información de la raid",
+    "RU": "Скрыть сведения о рейде"
+  },
+  "UI_LXEM_admin": {
+    "EN": "Administration...",
+    "ES": "Administración...",
+    "RU": "Администрирование..."
+  },
+  "UI_LXEM_debug": {
+    "EN": "Debug tools...",
+    "ES": "Herramientas de depuración...",
+    "RU": "Инструменты отладки..."
+  },
+  "UI_LXEM_mouse_only": {
+    "EN": "The world editors need a mouse and keyboard.",
+    "ES": "Los editores del mundo necesitan ratón y teclado.",
+    "RU": "Для редакторов мира нужны мышь и клавиатура."
+  },
+  "UI_LXEM_menu_opt": {
+    "EN": "Extraction Mode context menu",
+    "ES": "Menú contextual de Extraction Mode",
+    "RU": "Контекстное меню Extraction Mode"
+  },
+  "UI_LXEM_menu_opt_tip": {
+    "EN": "With a gamepad or in split-screen, the world menu (X, or right click) gets an Extraction Mode section for that player: destination, ready, upgrades, generator, quests, barters, garage and the way back. No windows needed.",
+    "ES": "Con mando o en pantalla dividida, el menú del mundo (X, o clic derecho) suma una sección Extraction Mode para ese jugador: destino, listo, mejoras, generador, misiones, trueques, garage y cómo volver. Sin abrir ventanas.",
+    "RU": "С геймпадом или на разделённом экране в меню мира (X или правый клик) появляется раздел Extraction Mode для этого игрока: место рейда, готовность, улучшения, генератор, задания, обмен, гараж и путь домой. Без окон."
+  },
+  "UI_LXEM_bandits": {
+    "EN": "Bandits in every raid",
+    "ES": "Bandidos en cada incursión",
+    "RU": "Бандиты в каждом рейде"
+  },
+  "UI_LXEM_bandits_tip": {
+    "EN": "Needs the Bandits mod. Every raid gets at least one hostile group, 15 to 45 in-game minutes after you arrive. Off = the original's odds (20%% per hour by default). Singleplayer and split-screen only.",
+    "ES": "Necesita el mod Bandits. Cada incursión tiene al menos un grupo hostil, entre 15 y 45 minutos de juego después de llegar. Apagado = las probabilidades del original (20%% por hora de fábrica). Solo en un jugador y pantalla dividida.",
+    "RU": "Нужен мод Bandits. В каждом рейде будет хотя бы одна враждебная группа через 15-45 игровых минут после прибытия. Выкл. = шансы оригинала (по умолчанию 20%% в час). Только одиночная игра и разделённый экран."
+  },
+  "UI_LXEM_heli": {
+    "EN": "Bandits fight for the helicopter",
+    "ES": "Los bandidos pelean por el helicóptero",
+    "RU": "Бандиты борются за вертолёт"
+  },
+  "UI_LXEM_heli_tip": {
+    "EN": "When you call the helicopter, bandits come too. Some try to leave on it; others shoot at it, and can bring it down. Kill them or draw their fire to protect it. If it falls, no other one comes that day and you must go back to the hideout.",
+    "ES": "Cuando pedís el helicóptero también vienen bandidos. Unos intentan irse en él; otros le disparan y pueden derribarlo. Matalos o distraelos para protegerlo. Si cae, ese día no viene otro y hay que volver al refugio.",
+    "RU": "Когда вы вызываете вертолёт, приходят и бандиты. Одни хотят улететь на нём, другие стреляют и могут его сбить. Убейте или отвлеките их. Если он упадёт, другого в этот день не будет: придётся возвращаться в убежище."
+  },
+  "UI_LXEM_hud_heli": {
+    "EN": "HELICOPTER UNDER FIRE: %1",
+    "ES": "HELICÓPTERO BAJO FUEGO: %1",
+    "RU": "ВЕРТОЛЁТ ПОД ОГНЁМ: %1"
+  },
+  "UI_LXEM_msg_bandits_boarded": {
+    "EN": "Bandits climbed into the helicopter. It leaves in %1 seconds!",
+    "ES": "Subieron bandidos al helicóptero. ¡Se va en %1 segundos!",
+    "RU": "Бандиты забрались в вертолёт. Он улетает через %1 с!"
+  },
+  "UI_LXEM_msg_heli_down": {
+    "EN": "The bandits shot the helicopter down! No other one is coming today: go back to the hideout.",
+    "ES": "¡Los bandidos derribaron el helicóptero! Hoy no viene otro: hay que volver al refugio.",
+    "RU": "Бандиты сбили вертолёт! Сегодня другого не будет: возвращайтесь в убежище."
+  },
+  "UI_LXEM_msg_flare": {
+    "EN": "You have a loaded flare gun.",
+    "ES": "Tenés una pistola de bengalas cargada.",
+    "RU": "У вас заряженная ракетница."
+  },
+  "UI_LXEM_menu_empty": {
+    "EN": "Nothing here right now",
+    "ES": "No hay nada por ahora",
+    "RU": "Пока ничего нет"
+  },
+  "UI_LXEM_menu_fuel": {
+    "EN": "Fuel: %1 / %2 L",
+    "ES": "Nafta: %1 / %2 L",
+    "RU": "Топливо: %1 / %2 л"
+  },
+  "UI_LXEM_menu_temperature": {
+    "EN": "Temperature: %1 C",
+    "ES": "Temperatura: %1 C",
+    "RU": "Температура: %1 C"
+  },
+  "UI_LXEM_menu_service_wait": {
+    "EN": "Looking for targets, open it again",
+    "ES": "Buscando objetivos, volvé a abrirlo",
+    "RU": "Поиск целей, откройте ещё раз"
+  },
+  "UI_LXEM_menu_trailer_back": {
+    "EN": "Return active trailer",
+    "ES": "Guardar el remolque activo",
+    "RU": "Вернуть активный прицеп"
+  },
+  "UI_LXEM_menu_garage_window": {
+    "EN": "Rename, delete and more...",
+    "ES": "Renombrar, borrar y más...",
+    "RU": "Переименовать, удалить и другое..."
+  },
+  "UI_LXEM_menu_site_here": {
+    "EN": "Helicopter E%1: you are inside",
+    "ES": "Helicóptero E%1: estás en la zona",
+    "RU": "Вертолёт E%1: вы в зоне"
+  },
+  "UI_LXEM_menu_site": {
+    "EN": "Helicopter E%1: %2 m %3",
+    "ES": "Helicóptero E%1: %2 m al %3",
+    "RU": "Вертолёт E%1: %2 м, %3"
+  },
+  "UI_LXEM_menu_border": {
+    "EN": "Leave on foot or by car: edge %1 m %2",
+    "ES": "Salir a pie o en auto: borde a %1 m al %2",
+    "RU": "Уйти пешком или на машине: граница %1 м, %2"
+  },
+  "UI_LXEM_menu_way_home": {
+    "EN": "Way back to the hideout",
+    "ES": "Cómo volver al refugio",
+    "RU": "Как вернуться в убежище"
+  },
+  "UI_LXEM_menu_new_flare": {
+    "EN": "Ask for another flare",
+    "ES": "Pedir otra bengala",
+    "RU": "Попросить ещё ракету"
+  },
+  "UI_LXEM_menu_heli_eta": {
+    "EN": "Helicopter in %1 s",
+    "ES": "Helicóptero en %1 s",
+    "RU": "Вертолёт через %1 с"
+  },
+  "UI_LXEM_menu_heli_here": {
+    "EN": "Helicopter waiting: %1 s",
+    "ES": "Helicóptero esperando: %1 s",
+    "RU": "Вертолёт ждёт: %1 с"
+  },
+  "UI_LXEM_menu_in_raid": {
+    "EN": "In a raid: %1",
+    "ES": "En incursión: %1",
+    "RU": "В рейде: %1"
+  },
+  "UI_LXEM_menu_no_town": {
+    "EN": "Hideout: no destination chosen",
+    "ES": "Refugio: sin destino elegido",
+    "RU": "Убежище: место не выбрано"
+  },
+  "UI_LXEM_menu_town": {
+    "EN": "Hideout: %1, ready %2/%3",
+    "ES": "Refugio: %1, listos %2/%3",
+    "RU": "Убежище: %1, готовы %2/%3"
+  },
+  "UI_LXEM_menu_generator": {
+    "EN": "Generator and heating",
+    "ES": "Generador y calefacción",
+    "RU": "Генератор и отопление"
+  },
+  "UI_LXEM_menu_garage": {
+    "EN": "Garage",
+    "ES": "Garage",
+    "RU": "Гараж"
+  },
+  "UI_LXEM_menu_view": {
+    "EN": "Windows and HUD",
+    "ES": "Ventanas y HUD",
+    "RU": "Окна и HUD"
+  },
+  "UI_LXEM_dir_n": {
+    "EN": "north",
+    "ES": "norte",
+    "RU": "север"
+  },
+  "UI_LXEM_dir_ne": {
+    "EN": "northeast",
+    "ES": "noreste",
+    "RU": "северо-восток"
+  },
+  "UI_LXEM_dir_e": {
+    "EN": "east",
+    "ES": "este",
+    "RU": "восток"
+  },
+  "UI_LXEM_dir_se": {
+    "EN": "southeast",
+    "ES": "sureste",
+    "RU": "юго-восток"
+  },
+  "UI_LXEM_dir_s": {
+    "EN": "south",
+    "ES": "sur",
+    "RU": "юг"
+  },
+  "UI_LXEM_dir_sw": {
+    "EN": "southwest",
+    "ES": "suroeste",
+    "RU": "юго-запад"
+  },
+  "UI_LXEM_dir_w": {
+    "EN": "west",
+    "ES": "oeste",
+    "RU": "запад"
+  },
+  "UI_LXEM_dir_nw": {
+    "EN": "northwest",
+    "ES": "noroeste",
+    "RU": "северо-запад"
+  },
+  "UI_LXEM_road": {
+    "EN": "Hideout on the map",
+    "ES": "Refugio en el mapa",
+    "RU": "Убежище на карте"
+  },
+  "UI_LXEM_road_tip": {
+    "EN": "The hideout has a real building: the construction depot in Fallas Lake. Raids start at its door and you travel to the town by hand, on foot or by car. To come back, get into the building: leaving the raid area does not take you home. Dying still does. You can also go out just for supplies. Off = as in the original. Applies to the next trip. Singleplayer and split-screen.",
+    "ES": "El refugio tiene un edificio de verdad: el depósito de la constructora de Fallas Lake. Las incursiones salen de su puerta y se viaja a mano hasta el pueblo, a pie o en auto. Para volver hay que entrar al edificio: salir de la zona de incursión no te lleva. Morir sí, como siempre. También se puede salir solo a abastecer. Apagado = como el original. Vale desde la próxima salida. Un jugador y pantalla dividida.",
+    "RU": "У убежища есть настоящее здание: склад стройфирмы в Фоллас-Лейк. Рейды начинаются у его двери, до города нужно добираться самому. Чтобы вернуться, войдите в здание: выход из зоны рейда домой не переносит. Можно выйти и просто за припасами. Выкл. = как в оригинале. Одиночная игра и разделённый экран."
+  },
+  "UI_LXEM_win": {
+    "EN": "Escaping by helicopter wins the game",
+    "ES": "Escapar en helicóptero gana la partida",
+    "RU": "Побег на вертолёте - победа"
+  },
+  "UI_LXEM_win_tip": {
+    "EN": "Whoever is aboard when the helicopter leaves wins, and the screen says who did not make it. It leaves when everyone is aboard or when time runs out. The save is not deleted: you can keep playing. Off = the helicopter takes you back to the hideout, as in the original.",
+    "ES": "Quien está arriba cuando el helicóptero despega gana, y el cartel dice quién no lo logró. Despega cuando subieron todos o cuando se acaba el tiempo. La partida no se borra: se puede seguir jugando. Apagado = el helicóptero te devuelve al refugio, como en el original.",
+    "RU": "Побеждает тот, кто на борту в момент взлёта. Вертолёт улетает, когда поднялись все или вышло время. Сохранение не удаляется: можно играть дальше. Выкл. = вертолёт возвращает в убежище."
+  },
+  "UI_LXEM_bite": {
+    "EN": "No bites aboard",
+    "ES": "Mordidos no suben",
+    "RU": "Укушенных не берут"
+  },
+  "UI_LXEM_bite_tip": {
+    "EN": "The pilot refuses anyone with a zombie bite unless they carry at least 2 antibiotics. They are not used up.",
+    "ES": "El piloto no deja subir a quien tiene una mordida, salvo que lleve al menos 2 antibióticos encima. No se gastan.",
+    "RU": "Пилот не берёт укушенных, если у них нет хотя бы 2 антибиотиков. Они не расходуются."
+  },
+  "UI_LXEM_supply_name": {
+    "EN": "Supply run",
+    "ES": "Abastecimiento",
+    "RU": "Вылазка за припасами"
+  },
+  "UI_LXEM_road_depart": {
+    "EN": "You left the hideout. %1 is %2 m %3. The raid starts when you get there.",
+    "ES": "Saliste del refugio. %1 queda a %2 m al %3. La incursión empieza cuando llegues.",
+    "RU": "Вы вышли из убежища. %1: %2 м, %3. Рейд начнётся, когда вы доберётесь."
+  },
+  "UI_LXEM_road_supply": {
+    "EN": "Out for supplies. To store what you find, get back into this building.",
+    "ES": "Salida para abastecer. Para guardar lo que encuentres, volvé a entrar a este edificio.",
+    "RU": "Вылазка за припасами. Чтобы сохранить найденное, вернитесь в это здание."
+  },
+  "UI_LXEM_road_door": {
+    "EN": "Going into the hideout: stay here 5 s",
+    "ES": "Entrando al refugio: quedate acá 5 s",
+    "RU": "Вход в убежище: оставайтесь здесь 5 с"
+  },
+  "UI_LXEM_road_back": {
+    "EN": "%1 is back in the hideout.",
+    "ES": "%1 volvió al refugio.",
+    "RU": "%1 вернулся в убежище."
+  },
+  "UI_LXEM_road_hint": {
+    "EN": "ON THE ROAD: %1, %2 m %3",
+    "ES": "EN CAMINO: %1, %2 m al %3",
+    "RU": "В ПУТИ: %1, %2 м, %3"
+  },
+  "UI_LXEM_road_hint_home": {
+    "EN": "HIDEOUT: %1 m %2",
+    "ES": "REFUGIO: %1 m al %2",
+    "RU": "УБЕЖИЩЕ: %1 м, %2"
+  },
+  "UI_LXEM_road_badge": {
+    "EN": "H",
+    "ES": "R",
+    "RU": "У"
+  },
+  "UI_LXEM_road_title": {
+    "EN": "TRAVELLING",
+    "ES": "DE VIAJE",
+    "RU": "В ПУТИ"
+  },
+  "UI_LXEM_road_title_supply": {
+    "EN": "OUT FOR SUPPLIES",
+    "ES": "ABASTECIENDO",
+    "RU": "ВЫЛАЗКА ЗА ПРИПАСАМИ"
+  },
+  "UI_LXEM_menu_door": {
+    "EN": "Hideout building, Fallas Lake: %1 m %2",
+    "ES": "Edificio del refugio, Fallas Lake: %1 m al %2",
+    "RU": "Здание убежища, Фоллас-Лейк: %1 м, %2"
+  },
+  "UI_LXEM_menu_guide": {
+    "EN": "Show me the way with an arrow",
+    "ES": "Guiarme con una flecha",
+    "RU": "Показать путь стрелкой"
+  },
+  "UI_LXEM_menu_how_door": {
+    "EN": "Get into the building and wait 5 s. By car: stop at its gate",
+    "ES": "Entrá al edificio y esperá 5 s. En auto: frená frente al portón",
+    "RU": "Войдите в здание и подождите 5 с. На машине: остановитесь у ворот"
+  },
+  "UI_LXEM_menu_how_win": {
+    "EN": "Helicopter: fire the flare inside a zone and climb the rope. Escaping wins the game",
+    "ES": "Helicóptero: dispará la bengala dentro de una zona y subí por la soga. Escapar gana la partida",
+    "RU": "Вертолёт: выстрелите ракетой в зоне и поднимитесь по верёвке. Побег - это победа"
+  },
+  "UI_LXEM_menu_how_heli": {
+    "EN": "Helicopter: fire the flare inside a zone and climb the rope",
+    "ES": "Helicóptero: dispará la bengala dentro de una zona y subí por la soga",
+    "RU": "Вертолёт: выстрелите ракетой в зоне и поднимитесь по верёвке"
+  },
+  "UI_LXEM_menu_how_border": {
+    "EN": "On foot or by car: cross the edge and wait 5 s",
+    "ES": "A pie o en auto: cruzá el borde y esperá 5 s",
+    "RU": "Пешком или на машине: пересеките границу и подождите 5 с"
+  },
+  "UI_LXEM_menu_supply": {
+    "EN": "Go out for supplies (no raid)",
+    "ES": "Salir a abastecer (sin incursión)",
+    "RU": "Выйти за припасами (без рейда)"
+  },
+  "UI_LXEM_menu_town_far": {
+    "EN": "%1 (%2 m)",
+    "ES": "%1 (%2 m)",
+    "RU": "%1 (%2 м)"
+  },
+  "UI_LXEM_menu_supplying": {
+    "EN": "Out for supplies",
+    "ES": "Abasteciendo",
+    "RU": "Вылазка за припасами"
+  },
+  "UI_LXEM_msg_no_heli": {
+    "EN": "No other helicopter is coming today. Go back to the hideout.",
+    "ES": "Hoy no viene otro helicóptero. Hay que volver al refugio.",
+    "RU": "Сегодня другого вертолёта не будет. Возвращайтесь в убежище."
+  },
+  "UI_LXEM_msg_supply_heli": {
+    "EN": "No helicopter comes to a supply run. Go back to the hideout by hand.",
+    "ES": "En una salida para abastecer no viene el helicóptero. Volvé al refugio a mano.",
+    "RU": "Во время вылазки вертолёт не прилетает. Возвращайтесь в убежище сами."
+  },
+  "UI_LXEM_escape_aboard": {
+    "EN": "ABOARD. TAKING OFF IN %1 s AT MOST",
+    "ES": "A BORDO. DESPEGA EN %1 s COMO MUCHO",
+    "RU": "НА БОРТУ. ВЗЛЁТ НЕ ПОЗЖЕ ЧЕМ ЧЕРЕЗ %1 с"
+  },
+  "UI_LXEM_escape_bitten": {
+    "EN": "BITTEN: YOU NEED %1 ANTIBIOTICS TO BOARD",
+    "ES": "MORDIDO: NECESITÁS %1 ANTIBIÓTICOS PARA SUBIR",
+    "RU": "УКУС: ДЛЯ ПОСАДКИ НУЖНО АНТИБИОТИКОВ: %1"
+  },
+  "UI_LXEM_escape_refused": {
+    "EN": "The pilot will not take anyone who is bitten without %1 antibiotics.",
+    "ES": "El piloto no deja subir a nadie mordido sin %1 antibióticos encima.",
+    "RU": "Пилот не берёт укушенных без антибиотиков (нужно %1)."
+  },
+  "UI_LXEM_escape_title": {
+    "EN": "Victory!",
+    "ES": "¡Victoria!",
+    "RU": "Победа!"
+  },
+  "UI_LXEM_escape_won": {
+    "EN": "%1 got out of Knox alive",
+    "ES": "%1 escapó de Knox con vida",
+    "RU": "%1: побег из Нокса удался"
+  },
+  "UI_LXEM_escape_stats": {
+    "EN": "Days survived: %1   Zombies killed: %2",
+    "ES": "Días sobrevividos: %1   Zombis eliminados: %2",
+    "RU": "Прожито дней: %1   Убито зомби: %2"
+  },
+  "UI_LXEM_escape_left": {
+    "EN": "Sadly, %1 did not make it",
+    "ES": "Lamentablemente no lo ha logrado %1",
+    "RU": "К сожалению, %1 не удалось спастись"
+  },
+  "UI_LXEM_escape_exit": {
+    "EN": "Main menu",
+    "ES": "Menú principal",
+    "RU": "Главное меню"
+  },
+  "UI_LXEM_escape_stay": {
+    "EN": "Keep playing this save",
+    "ES": "Seguir esta partida",
+    "RU": "Продолжить эту игру"
+  },
+  "UI_LXEM_escape_note": {
+    "EN": "If you keep playing, whoever escaped is back in the hideout.",
+    "ES": "Si seguís jugando, quien escapó vuelve a estar en el refugio.",
+    "RU": "Если продолжить, спасшийся снова окажется в убежище."
+  },
+  "UI_LXEM_escape_ask": {
+    "EN": "Leave to the main menu?",
+    "ES": "¿Salir al menú principal?",
+    "RU": "Выйти в главное меню?"
+  },
+  "UI_LXEM_escape_ask_yes": {
+    "EN": "Yes, leave",
+    "ES": "Sí, salir",
+    "RU": "Да, выйти"
+  },
+  "UI_LXEM_escape_ask_no": {
+    "EN": "No, go back",
+    "ES": "No, volver",
+    "RU": "Нет, назад"
+  },
+  "UI_LXEM_mode": {
+    "EN": "Raid mode",
+    "ES": "Modo de incursión",
+    "RU": "Режим рейдов"
+  },
+  "UI_LXEM_mode_tip": {
+    "EN": "Switches between the two modes of Extraction Mode without starting another save. Normal: one town with a boundary. Free Roam: the whole map with no boundary, a major horde every so many hours and a helicopter in each main town. Applies to the next trip. Singleplayer and split-screen.",
+    "ES": "Cambia entre los dos modos de Extraction Mode sin empezar otra partida. Normal: un pueblo con límite. Free Roam: todo el mapa sin límite, una horda grande cada tantas horas y un helicóptero en cada pueblo principal. Vale desde la próxima salida. Un jugador y pantalla dividida.",
+    "RU": "Переключает режимы Extraction Mode без новой игры. Обычный: один город с границей. Free Roam: вся карта, большая орда каждые несколько часов и вертолёт в каждом крупном городе. Действует со следующей вылазки."
+  },
+  "UI_LXEM_mode_save": {
+    "EN": "As set in the save",
+    "ES": "El de la partida",
+    "RU": "Как в сохранении"
+  },
+  "UI_LXEM_mode_normal": {
+    "EN": "Normal raids",
+    "ES": "Incursiones normales",
+    "RU": "Обычные рейды"
+  },
+  "UI_LXEM_mode_roam": {
+    "EN": "Free Roam",
+    "ES": "Free Roam",
+    "RU": "Free Roam"
+  },
+  "UI_LXEM_roam_name": {
+    "EN": "Free Roam",
+    "ES": "Salida libre",
+    "RU": "Свободная вылазка"
+  },
+  "UI_LXEM_menu_roam": {
+    "EN": "Go out and explore (no destination)",
+    "ES": "Salir a recorrer (sin destino)",
+    "RU": "Выйти на разведку (без цели)"
+  },
+  "UI_LXEM_menu_roaming": {
+    "EN": "Out of the hideout",
+    "ES": "Fuera del refugio",
+    "RU": "Вне убежища"
+  },
+  "UI_LXEM_road_free": {
+    "EN": "Go wherever you want. A major horde comes every %1 in-game hours. To return, get into this building.",
+    "ES": "Andá a donde quieras. Cada %1 horas de juego llega una horda grande. Para volver, entrá a este edificio.",
+    "RU": "Идите куда хотите. Каждые %1 игровых часов приходит большая орда. Чтобы вернуться, войдите в это здание."
+  },
+  "UI_LXEM_road_free_calm": {
+    "EN": "Go wherever you want. To return, get into this building.",
+    "ES": "Andá a donde quieras. Para volver, entrá a este edificio.",
+    "RU": "Идите куда хотите. Чтобы вернуться, войдите в это здание."
+  },
+  "UI_LXEM_partner_opt": {
+    "EN": "Where your partner is",
+    "ES": "Dónde está tu compañero",
+    "RU": "Где напарник"
+  },
+  "UI_LXEM_partner_opt_tip": {
+    "EN": "In split-screen, a line above each HUD shows how far the other player is and in which direction. It hides when you are together.",
+    "ES": "En pantalla dividida, un renglón arriba de cada HUD dice a cuánto está el otro jugador y para qué lado. Se oculta cuando están juntos.",
+    "RU": "На разделённом экране строка над каждым HUD показывает расстояние и направление до другого игрока. Рядом друг с другом она скрыта."
+  },
+  "UI_LXEM_partner": {
+    "EN": "P%1: %2 m %3",
+    "ES": "J%1: %2 m %3",
+    "RU": "И%1: %2 м %3"
+  },
+  "UI_LXEM_partner_home": {
+    "EN": "P%1: in the hideout",
+    "ES": "J%1: en el refugio",
+    "RU": "И%1: в убежище"
+  },
+  "UI_LXEM_partner_out": {
+    "EN": "P%1: outside",
+    "ES": "J%1: afuera",
+    "RU": "И%1: снаружи"
+  },
+  "UI_LXEM_dirs_short": {
+    "EN": "E SE S SW W NW N NE",
+    "ES": "E SE S SO O NO N NE",
+    "RU": "В ЮВ Ю ЮЗ З СЗ С СВ"
+  },
+  "UI_LXEM_rules_note": {
+    "EN": "The rules below apply to every save. Each save can choose its own from the hideout: Extraction Mode menu, Rules of this save.",
+    "ES": "Las reglas de acá abajo valen para todas las partidas. Cada partida puede elegir las suyas desde el refugio: menú Extraction Mode, Reglas de esta partida.",
+    "RU": "Правила ниже действуют для всех сохранений. В каждом сохранении можно выбрать свои из убежища: меню Extraction Mode, «Правила этого сохранения»."
+  },
+  "UI_LXEM_menu_rules": {
+    "EN": "Rules of this save",
+    "ES": "Reglas de esta partida",
+    "RU": "Правила этого сохранения"
+  },
+  "UI_LXEM_menu_rules_mode": {
+    "EN": "Raid mode: %1",
+    "ES": "Modo de incursión: %1",
+    "RU": "Режим рейдов: %1"
+  },
+  "UI_LXEM_menu_rules_reset": {
+    "EN": "Follow the mod options again",
+    "ES": "Volver a seguir las opciones del mod",
+    "RU": "Снова следовать настройкам мода"
+  },
+  "UI_LXEM_menu_rules_reset_tip": {
+    "EN": "Forgets what was chosen for this save. The mod options apply again.",
+    "ES": "Olvida lo elegido para esta partida. Vuelven a valer las opciones del mod.",
+    "RU": "Сбрасывает выбор для этого сохранения. Снова действуют настройки мода."
+  },
+  "UI_LXEM_deathcloses": {
+    "EN": "A death closes that destination",
+    "ES": "Una muerte cierra ese destino",
+    "RU": "Смерть закрывает это место"
+  },
+  "UI_LXEM_deathcloses_tip": {
+    "EN": "On = like the original: the place where someone died cannot be chosen for a while. Off = the other player can go back right away.",
+    "ES": "Encendido = como el original: el lugar donde murió alguien no se puede elegir por un tiempo. Apagado = el otro jugador puede volver enseguida.",
+    "RU": "Включено = как в оригинале: место, где кто-то погиб, какое-то время недоступно. Выключено = второй игрок может вернуться сразу."
+  },
+  "UI_LXEM_err_supply_off": {
+    "EN": "The hideout on the map is off in this save.",
+    "ES": "El refugio en el mapa está apagado en esta partida.",
+    "RU": "Убежище на карте отключено в этом сохранении."
+  },
+  "UI_LXEM_err_supply_out": {
+    "EN": "Someone is already out. Wait until they come back.",
+    "ES": "Ya hay alguien afuera. Esperá a que vuelva.",
+    "RU": "Кто-то уже снаружи. Дождитесь возвращения."
+  },
+  "UI_LXEM_err_flare_raid": {
+    "EN": "You can only ask for a flare during a raid.",
+    "ES": "Solo se puede pedir una bengala durante una incursión.",
+    "RU": "Сигнальную ракету можно попросить только во время рейда."
+  },
+  "UI_LXEM_err_flare_called": {
+    "EN": "The helicopter is already on its way: you do not need another flare.",
+    "ES": "El helicóptero ya está en camino: no hace falta otra bengala.",
+    "RU": "Вертолёт уже в пути: ещё одна ракета не нужна."
+  }
+}
